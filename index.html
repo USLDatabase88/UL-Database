@@ -122,9 +122,11 @@ function nav(tab){
   else if(tab==="draft"&&state.draft)renderDraft();
  }catch(error){console.error("USL panel refresh error:",error)}
 }
-document.getElementById("nav").addEventListener("click",event=>{
- const button=event.target.closest("button[data-tab]");
- if(button){event.preventDefault();nav(button.dataset.tab)}
+// Bind each tab directly: more reliable on mobile Safari and embedded browsers.
+document.querySelectorAll("#nav button[data-tab]").forEach(button=>{
+ button.type="button";
+ button.addEventListener("click",event=>{event.preventDefault();event.stopPropagation();nav(button.dataset.tab)});
+ button.addEventListener("touchend",event=>{event.preventDefault();nav(button.dataset.tab)},{passive:false});
 });
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>nav(b.dataset.go));
 const DAILY_CHALLENGES={
