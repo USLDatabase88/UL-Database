@@ -158,39 +158,59 @@ function spinDailyChallenge(){
 $("spinButton").onclick=spinDailyChallenge;
 function avg(){let a=state.players.filter(p=>Object.values(state.lineup).includes(p.id));return a.length?Math.round(a.reduce((s,p)=>s+p.rating,0)/a.length):0}
 function player(id){return state.players.find(p=>p.id==id)}
-function renderPitch(){let rows=[["ST"],["LW","CAM","RW"],["CM","CDM","CM2"],["LB","CB","CB2","RB"],["GK"]];let aliases={CM2:"CM",CB2:"CB"};let labels={ST:"ST",LW:"LW",CAM:"CAM",RW:"RW",CM:"CM",CDM:"CDM",CM2:"CM",LB:"LB",CB:"CB",CB2:"CB",RB:"RB",GK:"GK"};$("pitch").innerHTML=rows.map(row=>`<div class="pitch-row">${row.map(pos=>{let id=state.lineup[pos],p=player(id);return `<div class="slot" data-slot="${pos}"><em>${labels[pos]}</em><b>${p?esc(p.name.split(" ").slice(-1)[0]):"＋ ADD"}</b>${p?p.rating+" OVR":"Select player"}</div>`}).join("")}</div>`).join("");document.querySelectorAll("[data-slot]").forEach(el=>el.onclick=()=>assign(el.dataset.slot))}
-function assign(pos){
-let options=state.players.filter(p=>!Object.values(state.lineup).includes(p.id)||state.lineup[pos]===p.id);
-if(!options.length){alert("No available players remain. Remove a player from another slot first.");return}
-const modal=document.createElement("div");
-modal.id="playerPickerModal";
-modal.style.cssText="position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.78);display:flex;align-items:center;justify-content:center;padding:18px";
-const panel=document.createElement("div");
-panel.style.cssText="width:min(100%,480px);max-height:82vh;overflow:auto;background:#101b16;border:1px solid #56745f;border-radius:18px;padding:18px;color:#fff;box-shadow:0 18px 60px #000";
-const title=document.createElement("h2");title.textContent="Select "+pos;title.style.margin="0 0 12px";
-const search=document.createElement("input");search.type="search";search.placeholder="Search players...";search.className="field";search.style.width="100%";search.style.marginBottom="10px";
-const list=document.createElement("div");list.style.cssText="display:grid;gap:7px";
-let selectedId=null;
-function playerName(p,i){return String(p.name??p.playerName??p.username??p.handle??("Player "+(i+1)))}
-function playerPos(p){return String(p.pos??p.position??p.role??"—")}
-function playerRating(p){let v=p.rating??p.overall??p.ovr??p.ratingOverall;return Number.isFinite(Number(v))?Number(v):"—"}
-function draw(){
-list.innerHTML="";
-options.forEach((p,i)=>{
-const name=playerName(p,i),position=playerPos(p),rating=playerRating(p);
-if(!name.toLowerCase().includes(search.value.toLowerCase())&&!position.toLowerCase().includes(search.value.toLowerCase()))return;
-const btn=document.createElement("button");btn.type="button";btn.textContent=name+" · "+position+" · "+rating+" OVR";
-btn.style.cssText="width:100%;text-align:left;padding:12px;border:1px solid "+(selectedId===p.id?"#a6f36b":"#405348")+";border-radius:10px;background:"+(selectedId===p.id?"#263d2c":"#17241d")+";color:#fff;font-size:15px";
-btn.onclick=()=>{selectedId=p.id;draw()};
-list.appendChild(btn);
-});
-if(!list.children.length){const empty=document.createElement("p");empty.textContent="No players match your search.";list.appendChild(empty)}
+
+function countryFlag(nation){
+ const flags={USA:"🇺🇸",France:"🇫🇷",Mexico:"🇲🇽",Ecuador:"🇪🇨",Nigeria:"🇳🇬",Portugal:"🇵🇹",Morocco:"🇲🇦",UK:"🇬🇧",Canada:"🇨🇦",Brazil:"🇧🇷",Suriname:"🇸🇷",Venezuela:"🇻🇪",Afghanistan:"🇦🇫",Argentina:"🇦🇷"};
+ return flags[nation]||"🌍";
 }
-search.oninput=draw;
-const actions=document.createElement("div");actions.style.cssText="display:flex;justify-content:flex-end;gap:10px;margin-top:16px";
-const cancel=document.createElement("button");cancel.type="button";cancel.textContent="Cancel";cancel.className="secondary";cancel.onclick=()=>modal.remove();
-const confirm=document.createElement("button");confirm.type="button";confirm.textContent="Add player";confirm.onclick=()=>{const chosen=options.find(p=>p.id===selectedId);if(chosen){state.lineup[pos]=chosen.id;save();modal.remove()}};
-actions.append(cancel,confirm);panel.append(title,search,list,actions);modal.appendChild(panel);document.body.appendChild(modal);draw();
+function renderPitch(){
+ const rows=[["ST"],["LW","CAM","RW"],["CM","CDM","CM2"],["LB","CB","CB2","RB"],["GK"]];
+ const labels={ST:"ST",LW:"LW",CAM:"CAM",RW:"RW",CM:"CM",CDM:"CDM",CM2:"CM",LB:"LB",CB:"CB",CB2:"CB",RB:"RB",GK:"GK"};
+ $("pitch").innerHTML=rows.map(row=>'<div class="pitch-row">'+row.map(pos=>{
+  const p=player(state.lineup[pos]);
+  return '<div class="slot" data-slot="'+pos+'"><em>'+labels[pos]+'</em>'+(p?
+   '<div style="font-size:23px;margin:5px 0">'+countryFlag(p.nation)+'</div><b>'+esc(p.name)+'</b><span class="muted small">'+esc(p.pos)+' · '+p.rating+' OVR</span>':
+   '<b>＋ ADD</b><span class="muted small">Select player</span>')+'</div>';
+ }).join("")+'</div>').join("");
+ document.querySelectorAll("[data-slot]").forEach(el=>el.onclick=()=>assign(el.dataset.slot));
+}
+function assign(pos){
+ const used=Object.values(state.lineup).map(String);
+ const options=state.players.filter(p=>!used.includes(String(p.id))||String(state.lineup[pos])===String(p.id));
+ if(!options.length){alert("No available players remain. Remove a player from another slot first.");return}
+ const old=document.getElementById("playerPickerModal");if(old)old.remove();
+ const modal=document.createElement("div");modal.id="playerPickerModal";
+ modal.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:14px";
+ const panel=document.createElement("div");
+ panel.style.cssText="width:min(100%,480px);max-height:84vh;overflow:auto;background:#101b16;border:1px solid #56745f;border-radius:18px;padding:16px;color:#fff;box-shadow:0 18px 60px #000";
+ const title=document.createElement("h2");title.textContent="Select "+pos;title.style.margin="0 0 12px";
+ const search=document.createElement("input");search.type="search";search.placeholder="Search players...";search.className="field";search.style.width="100%";search.style.marginBottom="10px";
+ const list=document.createElement("div");list.style.cssText="display:grid;gap:7px";
+ let selectedId=null;
+ function draw(){
+  list.innerHTML="";
+  options.forEach(p=>{
+   const query=search.value.toLowerCase();
+   if(!(p.name+" "+p.pos+" "+p.nation).toLowerCase().includes(query))return;
+   const btn=document.createElement("button");btn.type="button";
+   btn.textContent=countryFlag(p.nation)+"  "+p.name+" · "+p.pos+" · "+p.rating+" OVR";
+   btn.style.cssText="width:100%;text-align:left;padding:13px;border:1px solid "+(String(selectedId)===String(p.id)?"#a6f36b":"#405348")+";border-radius:10px;background:"+(String(selectedId)===String(p.id)?"#263d2c":"#17241d")+";color:#fff;font-size:15px";
+   btn.onclick=()=>{selectedId=p.id;draw()};
+   list.appendChild(btn);
+  });
+  if(!list.children.length){const empty=document.createElement("p");empty.textContent="No players match your search.";list.appendChild(empty)}
+ }
+ search.oninput=draw;
+ const actions=document.createElement("div");actions.style.cssText="display:flex;justify-content:flex-end;gap:10px;margin-top:16px";
+ const cancel=document.createElement("button");cancel.type="button";cancel.textContent="Cancel";cancel.className="secondary";cancel.onclick=()=>modal.remove();
+ const confirm=document.createElement("button");confirm.type="button";confirm.textContent="Add to XI";confirm.onclick=()=>{
+  const chosen=options.find(p=>String(p.id)===String(selectedId));
+  if(!chosen){alert("Select a player first.");return}
+  state.lineup[pos]=chosen.id;
+  modal.remove();
+  save();
+ };
+ actions.append(cancel,confirm);panel.append(title,search,list,actions);modal.appendChild(panel);document.body.appendChild(modal);draw();
 }
 const USL_COMP_STATS={
 cl:{goals:[["JayGonHopYa",13],["Zenithgoeswild",8],["Gabnaldo",7],["KapaJoey",7],["23Sinsts",5]],assists:[["JayGonHopYa",11],["Himhan66",8],["23Sinsts",3],["Wembyaama",3],["Zenith",2]]},
@@ -311,7 +331,7 @@ $('revealAwards').onclick=generateAwards;
 load();render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261211-v8',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261211-v9',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
