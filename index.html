@@ -311,7 +311,7 @@ $('revealAwards').onclick=generateAwards;
 load();render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261211-v7',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261211-v8',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
