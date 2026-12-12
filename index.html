@@ -90,14 +90,14 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;colo
 const $=id=>document.getElementById(id);
 const positions=["GK","RB","CB","CB2","LB","CDM","CM","CAM","RW","ST","LW"];
 const displayPos={"CB2":"CB"};
-const USL_NATIONS = {
+const USL_NATIONS = {RashaYazan:"USA",
 Americanflairr:"USA",JayGonHopYa:"France",Wmonkey:"Mexico",Starbluee1:"Mexico",Bttvlight:"USA",Ikati_05:"Ecuador",Melo:"Nigeria",Jimmy:"USA",Chck:"Mexico",Gabnaldo:"Portugal","23Sinsts":"Morocco",KapaJoey:"Portugal",Ronxldxinho:"Mexico",Darkfuel100:"USA",Shiminzah:"UK",R2D2DUO:"USA",Kiiyun:"Portugal",PYTMessi:"Argentina",Yaboi:"USA",Owenthedominator:"France",Himhan66:"Canada",XenoClxw:"Brazil",Mermaid_fluffy28:"USA",P6nzs:"USA",Circlepi314:"USA",Pokelover:"USA",Rilenzoistheking:"Suriname",Jesse:"USA",Nauj:"Venezuela",MultiversalWeildsd:"Afghanistan",Killerjason:"USA",Wembanmamay:"USA",Prince:"USA",Ggreen:"USA",Verr5ce:"USA", "2muchtrainsbrooo":"USA",Mundoyamal:"USA",Eli:"USA",Itz_simiata:"USA"
 };
 let state={club:"Your Club",short:"YFC",color:"#a6f36b",players:[],lineup:{},season:null,history:[],lastReport:null,competitions:{},awards:null};
-const USL_ROSTER = [["Americanflairr", "RW", 93, "X", "↑"], ["JayGonHopYa", "LW", 93, "X", "↑"], ["Wmonkey", "CF", 88, "S", "↑"], ["Starbluee1", "GK", 88, "S", "—"], ["Bttvlight", "CB", 87, "S", "↑"], ["Ikati_05", "CB", 87, "S", "↑"], ["Melo", "CB", 85, "A", "—"], ["Jimmy", "LM", 85, "A", "↓"], ["Chck", "GK", 85, "A", "↑"], ["Gabnaldo", "ST", 84, "A", "↑"], ["23Sinsts", "CM", 84, "A", "↑"], ["KapaJoey", "GK", 84, "A", "↑"], ["Ronxldxinho", "CDM", 83, "A", "—"], ["Darkfuel100", "CM", 83, "A", "—"], ["Shiminzah", "GK", 83, "A", "—"], ["R2D2DUO", "CAM", 83, "A", "—"], ["Kiiyun", "CB", 83, "A", "—"], ["PYTMessi", "CAM", 83, "A", "↑"], ["Yaboi", "ST", 83, "A", "—"], ["Owenthedominator", "CB", 83, "A", "↑"], ["Himhan66", "CB", 82, "B", "↓"], ["XenoClxw", "CDM", 82, "B", "↓"], ["Mermaid_fluffy28", "CB", 82, "B", "—"], ["P6nzs", "CB", 82, "B", "—"], ["Circlepi314", "ST", 82, "B", "—"], ["Pokelover", "CB", 82, "B", "—"], ["Rilenzoistheking", "CB", 82, "B", "↑"], ["Jesse", "RB", 82, "B", "↑"], ["Killerjason", "LW", 82, "B", "—"], ["Wembanmamay", "RW", 82, "B", "↑"], ["Nauj", "CB", 81, "B", "—"], ["Prince", "CDM", 81, "B", "↑"], ["MultiversalWeildsd", "CDM", 80, "B", "↑"], ["Ggreen", "RB", 80, "B", "—"], ["Verr5ce", "CAM", 80, "B", "↓"], ["2muchtrainsbrooo", "CB", 80, "B", "—"], ["Mundoyamal", "LB", 80, "B", "—"], ["Eli", "CB", 80, "B", "—"], ["Itz_simiata", "CB", 79, "B", "—"]];
+const USL_ROSTER = [["Americanflairr", "RW", 93, "X", "↑"], ["JayGonHopYa", "LW", 93, "X", "↑"], ["Wmonkey", "CF", 88, "S", "↑"], ["Starbluee1", "GK", 88, "S", "—"], ["Bttvlight", "CB", 87, "S", "↑"], ["Ikati_05", "CB", 87, "S", "↑"], ["Melo", "CB", 85, "A", "—"], ["Jimmy", "LM", 85, "A", "↓"], ["Chck", "GK", 85, "A", "↑"], ["Gabnaldo", "ST", 84, "A", "↑"], ["23Sinsts", "CM", 84, "A", "↑"], ["KapaJoey", "GK", 84, "A", "↑"], ["Ronxldxinho", "CDM", 83, "A", "—"], ["Darkfuel100", "CM", 83, "A", "—"], ["Shiminzah", "GK", 83, "A", "—"], ["R2D2DUO", "CAM", 83, "A", "—"], ["Kiiyun", "CB", 83, "A", "—"], ["PYTMessi", "CAM", 83, "A", "↑"], ["Yaboi", "ST", 83, "A", "—"], ["Owenthedominator", "CB", 83, "A", "↑"], ["Himhan66", "CB", 82, "B", "↓"], ["XenoClxw", "CDM", 82, "B", "↓"], ["Mermaid_fluffy28", "CB", 82, "B", "—"], ["P6nzs", "CB", 82, "B", "—"], ["Circlepi314", "ST", 82, "B", "—"], ["Pokelover", "CB", 82, "B", "—"], ["Rilenzoistheking", "CB", 82, "B", "↑"], ["Jesse", "RB", 82, "B", "↑"], ["Killerjason", "LW", 82, "B", "—"], ["Wembanmamay", "RW", 82, "B", "↑"], ["Nauj", "CB", 81, "B", "—"], ["Prince", "CDM", 81, "B", "↑"], ["MultiversalWeildsd", "CDM", 80, "B", "↑"], ["Ggreen", "RB", 80, "B", "—"], ["Verr5ce", "CAM", 80, "B", "↓"], ["2muchtrainsbrooo", "CB", 80, "B", "—"], ["Mundoyamal", "LB", 80, "B", "—"], ["Eli", "CB", 80, "B", "—"], ["Itz_simiata", "CB", 79, "B", "—"], ["RashaYazan", "CB", 85, "A", "—"]];
 
 function seedUSLRoster(){
-  // Rebuild the official 39-player roster on every load. This removes stale/custom
+  // Rebuild the official 40-player roster on every load. This removes stale/custom
   // saved players while keeping stable IDs so valid saved lineups still work.
   state.players=USL_ROSTER.map(([name,pos,rating,tier,change],i)=>({
     id:100000+i,name,pos,rating,age:20,foot:"Right",tier,change,nation:USL_NATIONS[name]||""
@@ -331,7 +331,7 @@ $('revealAwards').onclick=generateAwards;
 load();render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261211-v9',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261212-v10',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
