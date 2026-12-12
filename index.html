@@ -50,8 +50,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;colo
 </div></section>
 
 <section id="squad" class="tab hidden"><div class="grid">
-<div class="card span-8"><div class="section-head"><h2>Starting XI · 4-3-3</h2><span class="tag" id="lineupCount">0 / 11 SELECTED</span></div><div class="pitch" id="pitch"></div><p class="muted small">Tap a position on the pitch to assign a player. Positions are flexible, but natural roles improve the lineup.</p></div>
-<div class="card span-4"><h2>Squad tools</h2><label>Club preset</label><select id="preset" class="field"><option value="">Choose a fictional club...</option><option>Harbour City FC</option><option>Redwood Athletic</option><option>Capital Rovers</option><option>Coastal United</option></select><div class="formrow"><button class="secondary" id="loadPreset">Load preset squad</button></div><label>Available players</label><input class="field" id="squadSearch" placeholder="Search player or position"><div id="availablePlayers" class="player-list" style="margin-top:10px"></div></div>
+<div class="card span-8"><div class="section-head"><h2>Spin-built Starting XI · 4-3-3</h2><span class="tag" id="lineupCount">0 / 11 SELECTED</span></div><div class="pitch" id="pitch"></div><p class="muted small">Build a balanced team by spinning each position group. Every draw is random, with lower-overall players weighted more heavily. A player can only be drawn once.</p></div>
+<div class="card span-4"><h2>Squad spins</h2><p class="muted small">Spin each group to fill your XI. Higher-rated players are rarer, so teams will vary from one spin to another.</p><div class="actions"><button type="button" data-squad-spin="goalkeeper">SPIN · 1 GOALKEEPER</button><button type="button" class="secondary" data-squad-spin="defenders">SPIN · 4 DEFENDERS</button><button type="button" class="secondary" data-squad-spin="midfielders">SPIN · 3 MIDFIELDERS</button><button type="button" class="secondary" data-squad-spin="attackers">SPIN · 3 ATTACKERS</button><button type="button" data-spin-full>SPIN FULL XI</button></div><div id="spinSquadStatus" class="notice" style="margin-top:12px">Spin the four groups or spin a complete XI at once.</div></div>
 </div></section>
 
 <section id="spin" class="tab hidden"><div class="grid">
@@ -163,54 +163,62 @@ function countryFlag(nation){
  const flags={USA:"🇺🇸",France:"🇫🇷",Mexico:"🇲🇽",Ecuador:"🇪🇨",Nigeria:"🇳🇬",Portugal:"🇵🇹",Morocco:"🇲🇦",UK:"🇬🇧",Canada:"🇨🇦",Brazil:"🇧🇷",Suriname:"🇸🇷",Venezuela:"🇻🇪",Afghanistan:"🇦🇫",Argentina:"🇦🇷"};
  return flags[nation]||"🌍";
 }
+
+const SQUAD_SPIN_GROUPS={
+ goalkeeper:{label:"Goalkeeper",slots:["GK"],positions:["GK"]},
+ defenders:{label:"4 Defenders",slots:["LB","CB","CB2","RB"],positions:["CB","RB","LB"]},
+ midfielders:{label:"3 Midfielders",slots:["CM","CDM","CM2"],positions:["CM","CDM","CAM","LM"]},
+ attackers:{label:"3 Attackers",slots:["LW","ST","RW"],positions:["ST","CF","RW","LW"]}
+};
+function weightedPlayerDraw(pool){
+ let weights=pool.map(p=>Math.pow(1.16,85-Number(p.rating||0)));
+ let total=weights.reduce((a,b)=>a+b,0),roll=Math.random()*total;
+ for(let i=0;i<pool.length;i++){roll-=weights[i];if(roll<=0)return pool[i]}
+ return pool[pool.length-1];
+}
+function spinSquadGroup(groupKey){
+ const group=SQUAD_SPIN_GROUPS[groupKey];if(!group)return;
+ const replacing=new Set(group.slots);
+ const used=new Set(Object.entries(state.lineup).filter(([slot])=>!replacing.has(slot)).map(([,id])=>String(id)));
+ const pool=state.players.filter(p=>group.positions.includes(String(p.pos).toUpperCase())&&!used.has(String(p.id)));
+ if(pool.length<group.slots.length){alert("There aren't enough eligible players available for this spin. Check that your official roster is loaded.");return}
+ const remaining=pool.slice(),next={...state.lineup};
+ group.slots.forEach(slot=>{
+  const chosen=weightedPlayerDraw(remaining);
+  next[slot]=chosen.id;
+  remaining.splice(remaining.findIndex(p=>String(p.id)===String(chosen.id)),1);
+ });
+ state.lineup=next;
+ save();
+ const status=$("spinSquadStatus");
+ if(status)status.textContent=group.label+" spun! Your new players have been added to the XI.";
+}
+function spinFullSquad(){
+ state.lineup={};
+ ["goalkeeper","defenders","midfielders","attackers"].forEach(key=>{
+  const group=SQUAD_SPIN_GROUPS[key],pool=state.players.filter(p=>group.positions.includes(String(p.pos).toUpperCase()));
+  group.slots.forEach(slot=>{
+   const used=new Set(Object.values(state.lineup).map(String));
+   const available=pool.filter(p=>!used.has(String(p.id)));
+   const chosen=weightedPlayerDraw(available);
+   if(chosen)state.lineup[slot]=chosen.id;
+  });
+ });
+ save();
+ const status=$("spinSquadStatus");
+ if(status)status.textContent="Full XI complete: 1 goalkeeper, 4 defenders, 3 midfielders and 3 attackers.";
+}
 function renderPitch(){
- const rows=[["ST"],["LW","CAM","RW"],["CM","CDM","CM2"],["LB","CB","CB2","RB"],["GK"]];
- const labels={ST:"ST",LW:"LW",CAM:"CAM",RW:"RW",CM:"CM",CDM:"CDM",CM2:"CM",LB:"LB",CB:"CB",CB2:"CB",RB:"RB",GK:"GK"};
+ const rows=[["LW","ST","RW"],["CM","CDM","CM2"],["LB","CB","CB2","RB"],["GK"]];
+ const labels={LW:"LW",ST:"ST",RW:"RW",CM:"CM",CDM:"CDM",CM2:"CM",LB:"LB",CB:"CB",CB2:"CB",RB:"RB",GK:"GK"};
  $("pitch").innerHTML=rows.map(row=>'<div class="pitch-row">'+row.map(pos=>{
   const p=player(state.lineup[pos]);
-  return '<div class="slot" data-slot="'+pos+'"><em>'+labels[pos]+'</em>'+(p?
+  return '<div class="slot"><em>'+labels[pos]+'</em>'+(p?
    '<div style="font-size:23px;margin:5px 0">'+countryFlag(p.nation)+'</div><b>'+esc(p.name)+'</b><span class="muted small">'+esc(p.pos)+' · '+p.rating+' OVR</span>':
-   '<b>＋ ADD</b><span class="muted small">Select player</span>')+'</div>';
+   '<b>SPIN TO FILL</b><span class="muted small">Random draw</span>')+'</div>';
  }).join("")+'</div>').join("");
- document.querySelectorAll("[data-slot]").forEach(el=>el.onclick=()=>assign(el.dataset.slot));
-}
-function assign(pos){
- const used=Object.values(state.lineup).map(String);
- const options=state.players.filter(p=>!used.includes(String(p.id))||String(state.lineup[pos])===String(p.id));
- if(!options.length){alert("No available players remain. Remove a player from another slot first.");return}
- const old=document.getElementById("playerPickerModal");if(old)old.remove();
- const modal=document.createElement("div");modal.id="playerPickerModal";
- modal.style.cssText="position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;padding:14px";
- const panel=document.createElement("div");
- panel.style.cssText="width:min(100%,480px);max-height:84vh;overflow:auto;background:#101b16;border:1px solid #56745f;border-radius:18px;padding:16px;color:#fff;box-shadow:0 18px 60px #000";
- const title=document.createElement("h2");title.textContent="Select "+pos;title.style.margin="0 0 12px";
- const search=document.createElement("input");search.type="search";search.placeholder="Search players...";search.className="field";search.style.width="100%";search.style.marginBottom="10px";
- const list=document.createElement("div");list.style.cssText="display:grid;gap:7px";
- let selectedId=null;
- function draw(){
-  list.innerHTML="";
-  options.forEach(p=>{
-   const query=search.value.toLowerCase();
-   if(!(p.name+" "+p.pos+" "+p.nation).toLowerCase().includes(query))return;
-   const btn=document.createElement("button");btn.type="button";
-   btn.textContent=countryFlag(p.nation)+"  "+p.name+" · "+p.pos+" · "+p.rating+" OVR";
-   btn.style.cssText="width:100%;text-align:left;padding:13px;border:1px solid "+(String(selectedId)===String(p.id)?"#a6f36b":"#405348")+";border-radius:10px;background:"+(String(selectedId)===String(p.id)?"#263d2c":"#17241d")+";color:#fff;font-size:15px";
-   btn.onclick=()=>{selectedId=p.id;draw()};
-   list.appendChild(btn);
-  });
-  if(!list.children.length){const empty=document.createElement("p");empty.textContent="No players match your search.";list.appendChild(empty)}
- }
- search.oninput=draw;
- const actions=document.createElement("div");actions.style.cssText="display:flex;justify-content:flex-end;gap:10px;margin-top:16px";
- const cancel=document.createElement("button");cancel.type="button";cancel.textContent="Cancel";cancel.className="secondary";cancel.onclick=()=>modal.remove();
- const confirm=document.createElement("button");confirm.type="button";confirm.textContent="Add to XI";confirm.onclick=()=>{
-  const chosen=options.find(p=>String(p.id)===String(selectedId));
-  if(!chosen){alert("Select a player first.");return}
-  state.lineup[pos]=chosen.id;
-  modal.remove();
-  save();
- };
- actions.append(cancel,confirm);panel.append(title,search,list,actions);modal.appendChild(panel);document.body.appendChild(modal);draw();
+ const count=Object.keys(state.lineup).length;
+ $("lineupCount").textContent=count+" / 11 SELECTED";
 }
 const USL_COMP_STATS={
 cl:{goals:[["JayGonHopYa",13],["Zenithgoeswild",8],["Gabnaldo",7],["KapaJoey",7],["23Sinsts",5]],assists:[["JayGonHopYa",11],["Himhan66",8],["23Sinsts",3],["Wembyaama",3],["Zenith",2]]},
@@ -245,8 +253,9 @@ function playFixture(f){let own=strength(),opp=Number($("difficulty").value==="e
 function friendly(){let opp=$("opponent").value;let [h,a]=simScore(state.club,opp,strength(),70,"balanced");state.lastReport=report(state.club,opp,h,a,$("matchStyle").value==="detailed");state.history.unshift({home:state.club,away:opp,h,a,friendly:true});$("matchReport").innerHTML=state.lastReport;save()}
 function render(){ $("clubTitle").textContent=state.club;$("ovSquad").textContent=state.players.length;$("ovRating").textContent=avg()||"—";$("clubName").value=state.club==="Your Club"?"":state.club;$("clubShort").value=state.short==="YFC"?"":state.short;$("ovRecord").textContent=state.season?`${state.season.teams.find(t=>t.name===state.club).w}-${state.season.teams.find(t=>t.name===state.club).d}-${state.season.teams.find(t=>t.name===state.club).l}`:"0-0-0";let own=state.season?.teams.find(t=>t.name===state.club);$("ovGD").textContent=own?own.gd:0;$("welcome").textContent=state.season?`Season progress: ${state.season.played}/${state.season.total} matches. Keep pushing for a perfect record.`:"Create your club and select players from the official 39-player USL roster.";$("seasonPill").textContent=state.season?`SEASON 1 · MATCHDAY ${state.season.played}/${state.season.total}`:"SEASON 1 · NOT STARTED";$("recentResults").innerHTML=state.history.slice(0,5).map(x=>`<div class="result">${esc(x.home)} <strong>${x.h}–${x.a}</strong> ${esc(x.away)}</div>`).join("")||"No matches played yet.";$("lineupCount").textContent=Object.keys(state.lineup).length+" / 11 SELECTED";renderPitch();renderAvailable();renderPlayers();renderLeaderboards();renderDailySpin();renderSeason();if(state.lastReport)$("matchReport").innerHTML=state.lastReport;if(state.lastDraftMatch)$("cinematicMatch").innerHTML=state.lastDraftMatch}
 $("saveClub").onclick=()=>{let n=$("clubName").value.trim();if(!n){alert("Enter a club name.");return}if(state.season){alert("Start a new season after changing your club name.");return}state.club=n;state.short=$("clubShort").value.trim().slice(0,3).toUpperCase()||n.slice(0,3).toUpperCase();state.color=$("clubColor").value;save()};
-$("dbSearch").oninput=renderPlayers;$("squadSearch").oninput=renderAvailable;
-$("loadPreset").onclick=()=>{let name=$("preset").value;if(!name){alert("Choose a club preset.");return}if(state.players.length&& !confirm("Add this preset squad to your current player database?"))return;let data=[["Alex Mercer","GK",82],["Leo Santos","RB",79],["Mateo Silva","CB",84],["Ethan Cole","CB",81],["Noah Bennett","LB",78],["Dario Costa","CDM",83],["Kai Morgan","CM",85],["Rafael Moreira","CAM",86],["Jude Okafor","RW",84],["Luca Romano","ST",88],["Milan Petrovic","LW",82],["Samir Haddad","ST",77],["Theo Grant","CM",76],["Oscar Vale","CB",75],["Benji Clarke","GK",72]];let offset=Math.floor(Math.random()*4);data.forEach((d,i)=>{let p={id:Date.now()+Math.random(),name:d[0],pos:d[1],rating:Math.max(65,d[2]-offset),age:19+Math.floor(Math.random()*12),foot:i%3===0?"Left":"Right"};state.players.push(p);if(i<11)state.lineup[positions[i]]=p.id});state.club=name;state.short=name.split(" ").map(x=>x[0]).join("").slice(0,3).toUpperCase();save();alert(name+" preset squad added. The USL Season One tier-sheet players remain in your database too.")};
+$("dbSearch").oninput=renderPlayers;
+document.querySelectorAll("[data-squad-spin]").forEach(button=>button.onclick=()=>spinSquadGroup(button.dataset.squadSpin));
+$("[data-spin-full]").onclick=spinFullSquad;
 $("startSeason").onclick=()=>{if(Object.keys(state.lineup).length<11){$("seasonMessage").textContent="Select 11 players in Squad Builder before starting a season.";return}if(state.season&&state.season.played<state.season.total&&!confirm("Starting a new season will replace your current season. Continue?"))return;makeSeason()};
 $("playNext").onclick=()=>{if(!state.season){alert("Start a season first.");return}let f=state.season.fixtures.find(x=>!x.done);if(!f){alert("Season complete.");return}playFixture(f)};
 $("simAll").onclick=()=>{if(!state.season){alert("Start a season first.");return}let pending=state.season.fixtures.filter(x=>!x.done);pending.forEach(f=>{let own=strength(),opp=state.season.difficulty==="easy"?66:state.season.difficulty==="tough"?75:70;let [h,a]=simScore(f.home,f.away,f.home===state.club?own:opp,f.away===state.club?own:opp,state.season.difficulty);f.done=true;state.season.played++;if(state.dailyChallenge&&!state.dailyChallenge.played&&(f.home===state.club||f.away===state.club))state.dailyChallenge.played=true;applyResult(f.home,f.away,h,a);state.history.unshift({home:f.home,away:f.away,h,a})});let last=state.history[0];state.lastReport=report(last.home,last.away,last.h,last.a,true);save();$("matchReport").innerHTML=state.lastReport};
@@ -331,7 +340,7 @@ $('revealAwards').onclick=generateAwards;
 load();render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261212-v10',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261212-v11',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
