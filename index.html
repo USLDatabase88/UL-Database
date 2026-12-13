@@ -155,7 +155,7 @@ function spinDailyChallenge(){
  state.dailyChallenge={date:today,position,task:pool[Math.floor(Math.random()*pool.length)],played:false};
  save();
 }
-$("spinButton").onclick=spinDailyChallenge;
+// Daily spin is handled by the delegated click listener.
 function avg(){let a=state.players.filter(p=>Object.values(state.lineup).includes(p.id));return a.length?Math.round(a.reduce((s,p)=>s+p.rating,0)/a.length):0}
 function player(id){return state.players.find(p=>p.id==id)}
 
@@ -254,8 +254,7 @@ function friendly(){let opp=$("opponent").value;let [h,a]=simScore(state.club,op
 function render(){ $("clubTitle").textContent=state.club;$("ovSquad").textContent=state.players.length;$("ovRating").textContent=avg()||"—";$("clubName").value=state.club==="Your Club"?"":state.club;$("clubShort").value=state.short==="YFC"?"":state.short;$("ovRecord").textContent=state.season?`${state.season.teams.find(t=>t.name===state.club).w}-${state.season.teams.find(t=>t.name===state.club).d}-${state.season.teams.find(t=>t.name===state.club).l}`:"0-0-0";let own=state.season?.teams.find(t=>t.name===state.club);$("ovGD").textContent=own?own.gd:0;$("welcome").textContent=state.season?`Season progress: ${state.season.played}/${state.season.total} matches. Keep pushing for a perfect record.`:"Create your club and select players from the official 39-player USL roster.";$("seasonPill").textContent=state.season?`SEASON 1 · MATCHDAY ${state.season.played}/${state.season.total}`:"SEASON 1 · NOT STARTED";$("recentResults").innerHTML=state.history.slice(0,5).map(x=>`<div class="result">${esc(x.home)} <strong>${x.h}–${x.a}</strong> ${esc(x.away)}</div>`).join("")||"No matches played yet.";$("lineupCount").textContent=Object.keys(state.lineup).length+" / 11 SELECTED";renderPitch();renderAvailable();renderPlayers();renderLeaderboards();renderDailySpin();renderSeason();if(state.lastReport)$("matchReport").innerHTML=state.lastReport;if(state.lastDraftMatch)$("cinematicMatch").innerHTML=state.lastDraftMatch}
 $("saveClub").onclick=()=>{let n=$("clubName").value.trim();if(!n){alert("Enter a club name.");return}if(state.season){alert("Start a new season after changing your club name.");return}state.club=n;state.short=$("clubShort").value.trim().slice(0,3).toUpperCase()||n.slice(0,3).toUpperCase();state.color=$("clubColor").value;save()};
 $("dbSearch").oninput=renderPlayers;
-document.querySelectorAll("[data-squad-spin]").forEach(button=>button.onclick=()=>spinSquadGroup(button.dataset.squadSpin));
-document.querySelector("[data-spin-full]").onclick=spinFullSquad;
+// Squad spin controls are handled by the delegated click listener.
 $("startSeason").onclick=()=>{if(Object.keys(state.lineup).length<11){$("seasonMessage").textContent="Select 11 players in Squad Builder before starting a season.";return}if(state.season&&state.season.played<state.season.total&&!confirm("Starting a new season will replace your current season. Continue?"))return;makeSeason()};
 $("playNext").onclick=()=>{if(!state.season){alert("Start a season first.");return}let f=state.season.fixtures.find(x=>!x.done);if(!f){alert("Season complete.");return}playFixture(f)};
 $("simAll").onclick=()=>{if(!state.season){alert("Start a season first.");return}let pending=state.season.fixtures.filter(x=>!x.done);pending.forEach(f=>{let own=strength(),opp=state.season.difficulty==="easy"?66:state.season.difficulty==="tough"?75:70;let [h,a]=simScore(f.home,f.away,f.home===state.club?own:opp,f.away===state.club?own:opp,state.season.difficulty);f.done=true;state.season.played++;if(state.dailyChallenge&&!state.dailyChallenge.played&&(f.home===state.club||f.away===state.club))state.dailyChallenge.played=true;applyResult(f.home,f.away,h,a);state.history.unshift({home:f.home,away:f.away,h,a})});let last=state.history[0];state.lastReport=report(last.home,last.away,last.h,last.a,true);save();$("matchReport").innerHTML=state.lastReport};
@@ -339,21 +338,7 @@ $('revealAwards').onclick=generateAwards;
 
 
 // One delegated control layer: works for dynamically rendered buttons and mobile browsers.
-const USL_ACTIONS={
- saveClub:()=>document.getElementById("saveClub").onclick?.(),
- startSeason:()=>document.getElementById("startSeason").onclick?.(),
- playNext:()=>document.getElementById("playNext").onclick?.(),
- simAll:()=>document.getElementById("simAll").onclick?.(),
- friendly:()=>document.getElementById("friendly").onclick?.(),
- draftPlayers:()=>document.getElementById("draftPlayers").onclick?.(),
- redraftPlayers:()=>document.getElementById("redraftPlayers").onclick?.(),
- startDraftMatch:()=>document.getElementById("startDraftMatch").onclick?.(),
- playDomesticCup:()=>document.getElementById("playDomesticCup").onclick?.(),
- playLeagueCup:()=>document.getElementById("playLeagueCup").onclick?.(),
- playUCL:()=>document.getElementById("playUCL").onclick?.(),
- revealAwards:()=>document.getElementById("revealAwards").onclick?.(),
- spinButton:()=>spinDailyChallenge()
-};
+// Keep legacy direct handlers for ordinary actions; delegate spin controls only.
 document.addEventListener("click",event=>{
  const button=event.target.closest("button");
  if(!button)return;
