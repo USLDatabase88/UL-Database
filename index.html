@@ -337,10 +337,37 @@ $('playLeagueCup').onclick=()=>playTournament('leagueCup','League Cup',[...cupNa
 $('playUCL').onclick=()=>playTournament('ucl','UEFA Champions League',['Paris Saint-Germain','Real Madrid','Barcelona','Bayern Munich','Manchester City','Arsenal','Liverpool','Inter Milan','AC Milan','Atlético Madrid','Borussia Dortmund','Juventus','Benfica','Ajax','Sporting CP','Leverkusen']);
 $('revealAwards').onclick=generateAwards;
 
+
+// One delegated control layer: works for dynamically rendered buttons and mobile browsers.
+const USL_ACTIONS={
+ saveClub:()=>document.getElementById("saveClub").onclick?.(),
+ startSeason:()=>document.getElementById("startSeason").onclick?.(),
+ playNext:()=>document.getElementById("playNext").onclick?.(),
+ simAll:()=>document.getElementById("simAll").onclick?.(),
+ friendly:()=>document.getElementById("friendly").onclick?.(),
+ draftPlayers:()=>document.getElementById("draftPlayers").onclick?.(),
+ redraftPlayers:()=>document.getElementById("redraftPlayers").onclick?.(),
+ startDraftMatch:()=>document.getElementById("startDraftMatch").onclick?.(),
+ playDomesticCup:()=>document.getElementById("playDomesticCup").onclick?.(),
+ playLeagueCup:()=>document.getElementById("playLeagueCup").onclick?.(),
+ playUCL:()=>document.getElementById("playUCL").onclick?.(),
+ revealAwards:()=>document.getElementById("revealAwards").onclick?.(),
+ spinButton:()=>spinDailyChallenge()
+};
+document.addEventListener("click",event=>{
+ const button=event.target.closest("button");
+ if(!button)return;
+ if(button.dataset.squadSpin){event.preventDefault();spinSquadGroup(button.dataset.squadSpin);return}
+ if(button.hasAttribute("data-spin-full")){event.preventDefault();spinFullSquad();return}
+ if(button.dataset.go){event.preventDefault();nav(button.dataset.go);return}
+ const action=USL_ACTIONS[button.id];
+ if(action){event.preventDefault();try{action()}catch(error){console.error("USL action failed:",button.id,error);const status=document.getElementById("spinSquadStatus");if(status)status.textContent="That action hit an error. Reload the page and try again.";}}
+});
+
 load();render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261212-v12',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261213-v13',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
