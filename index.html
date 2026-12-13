@@ -345,8 +345,7 @@ document.addEventListener("click",event=>{
  if(button.dataset.squadSpin){event.preventDefault();spinSquadGroup(button.dataset.squadSpin);return}
  if(button.hasAttribute("data-spin-full")){event.preventDefault();spinFullSquad();return}
  if(button.dataset.go){event.preventDefault();nav(button.dataset.go);return}
- const action=USL_ACTIONS[button.id];
- if(action){event.preventDefault();try{action()}catch(error){console.error("USL action failed:",button.id,error);const status=document.getElementById("spinSquadStatus");if(status)status.textContent="That action hit an error. Reload the page and try again.";}}
+ if(button.id==="spinButton"){event.preventDefault();try{spinDailyChallenge()}catch(error){console.error("Daily spin failed:",error);$("dailyChallengeStatus").textContent="Spin failed. Please reload and try again.";}}
 });
 
 load();render();renderCompetitions();
