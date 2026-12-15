@@ -146,6 +146,23 @@ h1,h2,h3,h4,.section-title,.page-title,.eyebrow,.pill,.tag{
  font-family:"Sunday Masthead",Arial,sans-serif;
 }
 
+
+.brand,.intertwined-ul,.letter-u,.letter-l{font-family:"Brush Script MT","Segoe Script","URW Chancery L",cursive!important;font-style:italic}
+html,body,button,input,select,textarea,nav a,.hero h1,.hero p,.card,.card h1,.card h2,.card h3,.section-head,.muted,.small,.tag,.pill,.eyebrow,.stat,.statbox,table,td,th,.explore-card,.news-article,.notice,.result,.league-result{font-family:"Sunday Masthead",Arial,sans-serif}
+.leaderboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.leaderboard-card{min-width:0}.leaderboard-list{display:grid;gap:0}
+.leaderboard-entry{display:grid;grid-template-columns:28px 52px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #ffffff20;min-height:76px}
+.leaderboard-entry:last-child{border-bottom:0}.leaderboard-rank{font-size:16px;font-weight:800;color:#9fb5d5;text-align:center}
+.player-placeholder{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d8dce2,#929ba8);border:2px solid #647d9f;overflow:hidden}
+.player-placeholder svg{width:36px;height:36px}.leaderboard-player{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.leaderboard-value{white-space:nowrap;text-align:right;font-size:20px;font-weight:900}.leaderboard-value small{font-size:10px;letter-spacing:.7px;color:#a9bdd8;margin-left:4px}
+.tier-group{padding:14px 0;border-bottom:1px solid #ffffff25}.tier-group:last-child{border-bottom:0}
+.tier-heading{font-size:22px;font-weight:900;margin-bottom:8px;color:#fff}
+.tier-player-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.tier-player{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 11px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0b}
+.tier-player strong{overflow-wrap:anywhere}.tier-rating{font-weight:900;white-space:nowrap}.tier-change{font-size:12px;margin-left:4px}
+@media(max-width:650px){.leaderboard-grid{grid-template-columns:1fr}.leaderboard-entry{grid-template-columns:24px 48px minmax(0,1fr) auto;gap:9px;padding:12px 0}.leaderboard-player{font-size:15px}.tier-player-list{grid-template-columns:1fr}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101827">
@@ -171,7 +188,7 @@ h1,h2,h3,h4,.section-title,.page-title,.eyebrow,.pill,.tag{
     <b>FIFA</b><small>CLUB WORLD CUP</small>
   </div>
 </section><section class="hero"><div><div class="eyebrow">UNITED SOCCER LEAGUE</div><h1>Season Two.</h1><p>Follow the fixtures, performances and stories from the new season.</p></div><div class="pill" id="seasonPill">SEASON 2 · NOT STARTED</div></section>
-<nav id="nav" aria-label="USL game sections"><a class="active" data-tab="overview" href="#overview">Overview</a><a data-tab="news" href="#news">News</a><a data-tab="players" href="#players">Leaderboards</a><a data-tab="awards" href="#awards">S1 Awards</a><a data-tab="spin" href="#spin">Daily spin</a><a data-tab="season" href="#season">Season mode</a><a data-tab="match" href="#match">Result centre</a><a data-tab="draft" href="#draft">Draft match</a></nav>
+<nav id="nav" aria-label="USL game sections"><a class="active" data-tab="overview" href="#overview">Overview</a><a data-tab="news" href="#news">News</a><a data-tab="players" href="#players">Leaderboards</a><a data-tab="tiersheet" href="#tiersheet">Tier Sheet</a><a data-tab="awards" href="#awards">S1 Awards</a><a data-tab="spin" href="#spin">Daily spin</a><a data-tab="season" href="#season">Season mode</a><a data-tab="match" href="#match">Result centre</a><a data-tab="draft" href="#draft">Draft match</a></nav>
 
 <section id="overview" class="tab">
 <div class="grid">
@@ -197,6 +214,22 @@ h1,h2,h3,h4,.section-title,.page-title,.eyebrow,.pill,.tag{
 <div class="card span-12"><div class="section-head"><div><div class="eyebrow">SEASON TWO · AFCON</div><h2>USL Season 2</h2></div><span class="tag">LEAGUE SUMMARY</span></div><div class="stats-grid"><div class="statbox"><div class="muted small">GAMES PLAYED</div><div class="stat">1</div></div><div class="statbox"><div class="muted small">LEAGUE STAGE</div><div class="stat" style="font-size:21px">ROUND OF 32</div></div><div class="statbox"><div class="muted small">ROUNDS FINISHED</div><div class="stat">1 / 6</div><div class="muted small">Playoff completed</div></div><div class="statbox"><div class="muted small">LATEST GAME</div><div class="stat" style="font-size:22px">🇸🇱 3 – 6 🇬🇲</div><div class="muted small">Sierra Leone vs Gambia</div></div></div><div class="league-progress" style="margin-top:14px"><div class="league-progress-fill" style="width:16.6667%"></div></div><p class="muted small" style="margin:7px 0 0">Completed: Playoff. Remaining: Round of 32, Round of 16, Quarter-finals, Semi-finals and Final.</p><div class="section-head" style="margin-top:18px"><h3>Latest game awards</h3><span class="tag">PLAYOFF · FINAL</span></div><div class="notice"><strong>MAN OF THE MATCH · Shimiznah</strong><br>11 saves · 1 assist · 9.5 rating</div><div class="news-rating-grid" style="margin-top:10px"><div><strong>Honourable mentions</strong><p>1. WMonkey · 2 goals, 2 assists · 9.2</p><p>2. JayGonHopYa · 2 goals, 2 assists · 9.1</p><p>3. KapaJoey · 2 goals · 8.5</p></div><div><strong>Result</strong><p>🇸🇱 Sierra Leone <b>3–6</b> 🇬🇲 Gambia</p><p class="muted small">Gambia qualify for the Round of 32.</p></div></div></div><div class="card span-6"><div class="section-head"><h2>Latest league results</h2><span class="muted small">AFCON MATCH LOG</span></div><div id="leagueResults" class="league-results"><div class="league-result"><span>🇸🇱 Sierra Leone</span><strong>3 – 6</strong><span>🇬🇲 Gambia</span><em>PLAYOFF · FINAL</em></div></div><p class="muted small" style="margin-top:10px">Results will be added here as each fixture is completed.</p></div>
 <div class="card span-12 explore-section"><div class="section-head"><div><div class="eyebrow">EXPLORE THE LEAGUE</div><h2>USL Hub</h2></div></div><div class="explore-grid"><button class="explore-card" data-go="players"><span class="explore-icon">♙</span><span class="explore-arrow">→</span><strong>Leaderboards</strong><small>Player profiles, rankings and performances.</small></button><button class="explore-card" data-go="match"><span class="explore-icon">⚽</span><span class="explore-arrow">→</span><strong>Result Centre</strong><small>Every result, match rating and award.</small></button><button class="explore-card" data-go="season"><span class="explore-icon">▣</span><span class="explore-arrow">→</span><strong>Season Mode</strong><small>Build your club and manage your campaign.</small></button></div></div>
 </div></section>
+
+<section id="players" class="tab hidden">
+ <div class="hero"><div><div class="eyebrow">USL SEASON TWO</div><h1>Leaderboards</h1><p>Season totals from every completed tournament match.</p></div><div class="pill">AFCON · SEASON 2</div></div>
+ <div class="leaderboard-grid">
+  <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>Goal contributions</h2></div><span class="tag">G + A</span></div><div id="s2GA" class="leaderboard-list"></div></div>
+  <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>Top goalscorers</h2></div><span class="tag">GOALS</span></div><div id="s2Goals" class="leaderboard-list"></div></div>
+  <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>Top assisters</h2></div><span class="tag">ASSISTS</span></div><div id="s2Assists" class="leaderboard-list"></div></div>
+  <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>Top saves</h2></div><span class="tag">SAVES</span></div><div id="s2Saves" class="leaderboard-list"></div></div>
+ </div>
+ <p class="muted small" style="margin-top:14px">Rankings update as new match results and player statistics are added. Grey player portraits are temporary placeholders.</p>
+</section>
+<section id="tiersheet" class="tab hidden">
+ <div class="hero"><div><div class="eyebrow">OFFICIAL PLAYER RATINGS</div><h1>Season Two Tier Sheet</h1><p>Current player tiers and overall ratings.</p></div><div class="pill">USL · S2</div></div>
+ <div class="card tier-sheet-card"><div class="section-head"><h2>USL Season Two Tier Sheet</h2><span class="tag">UPDATED RATINGS</span></div><div id="tierSheetContent"></div></div>
+</section>
+
 <div class="footnote">USL Season 2 · AFCON results and tournament progress · Progress is saved in this browser</div>
 </main>
 <script>
@@ -229,7 +262,7 @@ function nav(tab){
  document.querySelectorAll("#nav [data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
  // Refresh only the selected panel; a panel error must never block navigation.
  try{
-  if(tab==="players"){renderPlayers();renderLeaderboards()}
+  if(tab==="players"){renderPlayers();renderLeaderboards();renderS2Leaderboards()} else if(tab==="tiersheet"){renderTierSheet()}
   else if(tab==="spin")renderDailySpin();
   else if(tab==="news"){/* News articles are published directly in this section. */}
   else if(tab==="season")renderSeason();
@@ -349,6 +382,27 @@ function renderLeaderboardList(id,items,suffix,decimals=0){
  $(id).innerHTML='<table class="leaderboard-table" style="width:100%"><tbody>'+top.map((x,i)=>{if(x[1]!==previous)rank=i+1;previous=x[1];return '<tr><td style="width:28px" class="muted">'+rank+'</td><td><strong>'+esc(x[0])+'</strong></td><td class="rank" style="text-align:right">'+Number(x[1]).toFixed(decimals)+(suffix?' '+esc(suffix):'')+'</td></tr>'}).join('')+'</tbody></table>';
 }
 function renderLeaderboards(){renderLeaderboardList("clGoals",USL_COMP_STATS.cl.goals,"G");renderLeaderboardList("clAssists",USL_COMP_STATS.cl.assists,"A");renderLeaderboardList("clRatings",USL_COMP_RATINGS.cl,"",2);renderLeaderboardList("elGoals",USL_COMP_STATS.el.goals,"G");renderLeaderboardList("elAssists",USL_COMP_STATS.el.assists,"A");renderLeaderboardList("elRatings",USL_COMP_RATINGS.el,"",2);renderLeaderboardList("coGoals",USL_COMP_STATS.co.goals,"G");renderLeaderboardList("coAssists",USL_COMP_STATS.co.assists,"A");renderLeaderboardList("coRatings",USL_COMP_RATINGS.co,"",2)}
+
+const S2_PLAYER_TOTALS=[
+ {name:"WMonkey",g:2,a:2,s:0},{name:"JayGonHopYa",g:2,a:2,s:0},{name:"KapaJoey",g:2,a:0,s:0},
+ {name:"Himhan66",g:1,a:0,s:0},{name:"Jimmyboinotrealname",g:1,a:1,s:0},{name:"Yaboi",g:1,a:1,s:0},
+ {name:"wassupguys1234",g:0,a:2,s:0},{name:"XenoClxw",g:0,a:1,s:0},{name:"Shimiznah",g:0,a:1,s:11},
+ {name:"Hwrrisonwells",g:0,a:0,s:6}
+];
+function renderS2Leaderboard(id,key,label){
+ const rows=S2_PLAYER_TOTALS.filter(p=>p[key]>0).map(p=>({...p,value:key==="ga"?p.g+p.a:p[key]})).filter(p=>p.value>0).sort((a,b)=>b.value-a.value||b.g-a.g||a.name.localeCompare(b.name));
+ const el=$(id);if(!el)return;
+ el.innerHTML=rows.map((p,i)=>'<div class="leaderboard-entry"><div class="leaderboard-rank">'+(i+1)+'</div><div class="player-placeholder" aria-label="Player portrait placeholder"><svg viewBox="0 0 48 48" role="img" aria-hidden="true"><circle cx="24" cy="16" r="9" fill="#687382"/><path d="M7 45c1-11 7-17 17-17s16 6 17 17" fill="#687382"/><path d="M15 15c1-8 17-10 19 1-5-4-13-4-19-1" fill="#4e5968"/></svg></div><div class="leaderboard-player">'+esc(p.name)+'</div><div class="leaderboard-value">'+p.value+'<small>'+label+'</small></div></div>').join('')||'<div class="empty">No recorded stats yet.</div>';
+}
+function renderS2Leaderboards(){renderS2Leaderboard("s2GA","ga","G/A");renderS2Leaderboard("s2Goals","g","GOALS");renderS2Leaderboard("s2Assists","a","ASSISTS");renderS2Leaderboard("s2Saves","s","SAVES")}
+const USL_TIER_SHEET=[
+ ["X",[["JayGonHopYa",93,"↑"],["Himhan66",93,"↑"],["Americanflairr",93,"="],["XenoClxw",92,"↑"]]],
+ ["S",[["WMonkey",89,"↑"],["Bttvlight",88,"↑"],["Ikati_05",87,"↑"],["Starbluee1",86,"↓"],["Jimmyboinotrealname",86,"↑"]]],
+ ["A",[["Shimiznah",85,"↑"],["RashaYazan",85,"↑"],["Hwrrisonwells",85,"="],["23Sinsts",85,"↑"],["KapaJoey",85,"↑"],["Chcken",84,"↓"],["Gabnaldo",84,"="],["Ronxldinho",84,"↑"],["R2R2Duo",84,"↑"],["Kiiyun",83,"="],["KillerXOwen",83,"="],["Yaboi",83,"="],["PytMessi",83,"="],["RayXIdor",83,"↑"]]],
+ ["B",[["Dark546fuel10",82,"↓"],["Wembanmayamaa",82,"="],["2muchtrainsbroo",82,"↑"],["rilenzoistheking",82,"↑"],["Jesse",82,"↑"],["Jadentyler",82,"↑"],["Bewbie",82,"↑"],["Pokelover",82,"↑"],["Ggreen",82,"↑"],["Prince",82,"↑"],["Bigrey14",81,"↑"],["P6nzs",81,"↓"],["FTO_Harry",81,"↑"],["Mermaid_Fluffy28",81,"↓"],["Circlepi",81,"↓"],["Cherkiinho",81,"↑"],["Killerjason",80,"↓"],["Nauj",80,"↓"]]]
+];
+function renderTierSheet(){const el=$("tierSheetContent");if(!el)return;el.innerHTML=USL_TIER_SHEET.map(([tier,players])=>'<div class="tier-group"><div class="tier-heading">'+tier+' TIER</div><div class="tier-player-list">'+players.map(([name,rating,change])=>'<div class="tier-player"><strong>'+esc(name)+'</strong><span class="tier-rating">'+rating+' <span class="tier-change">'+(change==="↑"?"↗":change==="↓"?"↘":"＝")+'</span></span></div>').join('')+'</div></div>').join('')}
+
 function renderPlayers(){
  let q=$("dbSearch").value.toLowerCase();
  let list=state.players.filter(p=>(p.name+" "+p.pos+" "+p.foot+" "+p.tier+" "+(p.nation||"")).toLowerCase().includes(q));
@@ -365,7 +419,7 @@ function applyResult(home,away,h,a){let ht=state.season.teams.find(t=>t.name===h
 function report(home,away,h,a,detail=true){let events=[];let total=h+a;let scorers=[];for(let i=0;i<total;i++){let team=Math.random()<h/Math.max(1,total)?home:away;let names=team===state.club?state.players.filter(p=>["ST","LW","RW","CAM","CM"].includes(p.pos)):[];let who=names.length?names[Math.floor(Math.random()*names.length)].name:team.split(" ")[0]+" forward";scorers.push(who);events.push(`${Math.floor(8+Math.random()*82)}' — ${who} (${team})`)}events.sort((x,y)=>parseInt(x)-parseInt(y));let text=`<div class="matchbox"><div class="muted small">FULL TIME</div><div class="teamscore"><strong>${esc(home)}</strong><div class="score">${h} – ${a}</div><strong>${esc(away)}</strong></div></div>`;if(detail){text+=`<h3>Match events</h3>`+(events.length?events.map(e=>`<div class="result">${esc(e)}</div>`).join(""):'<p class="muted small">No goals scored.</p>')+`<p class="muted small">Possession estimate · ${Math.round(42+Math.random()*16)}% – ${Math.round(42+Math.random()*16)}%</p>`}return text}
 function playFixture(f){let own=strength(),opp=Number($("difficulty").value==="easy"?66:$("difficulty").value==="tough"?75:70);let [h,a]=simScore(f.home,f.away,f.home===state.club?own:opp,f.away===state.club?own:opp,state.season.difficulty);f.done=true;state.season.played++;if(state.dailyChallenge&&!state.dailyChallenge.played&&state.dailyChallenge.date===todayKey()&&(f.home===state.club||f.away===state.club))state.dailyChallenge.played=true;applyResult(f.home,f.away,h,a);let rep=report(f.home,f.away,h,a,true);state.lastReport=rep;state.history.unshift({home:f.home,away:f.away,h,a});$("matchReport").innerHTML=rep;save()}
 function friendly(){let opp=$("opponent").value;let [h,a]=simScore(state.club,opp,strength(),70,"balanced");state.lastReport=report(state.club,opp,h,a,$("matchStyle").value==="detailed");state.history.unshift({home:state.club,away:opp,h,a,friendly:true});$("matchReport").innerHTML=state.lastReport;save()}
-function render(){ $("clubName").value=state.club==="Your Club"?"":state.club;$("clubShort").value=state.short==="YFC"?"":state.short;$("seasonPill").textContent=state.season?`SEASON 2 · MATCHDAY ${state.season.played}/${state.season.total}`:"SEASON 2 · AFCON";$("lineupCount").textContent=Object.keys(state.lineup).length+" / 11 SELECTED";renderPitch();renderAvailable();renderPlayers();renderLeaderboards();renderDailySpin();renderSeason();if(state.lastReport)$("matchReport").innerHTML=state.lastReport;if(state.lastDraftMatch)$("cinematicMatch").innerHTML=state.lastDraftMatch}
+function render(){ $("clubName").value=state.club==="Your Club"?"":state.club;$("clubShort").value=state.short==="YFC"?"":state.short;$("seasonPill").textContent=state.season?`SEASON 2 · MATCHDAY ${state.season.played}/${state.season.total}`:"SEASON 2 · AFCON";$("lineupCount").textContent=Object.keys(state.lineup).length+" / 11 SELECTED";renderPitch();renderAvailable();renderPlayers();renderLeaderboards();renderS2Leaderboards();renderTierSheet();renderDailySpin();renderSeason();if(state.lastReport)$("matchReport").innerHTML=state.lastReport;if(state.lastDraftMatch)$("cinematicMatch").innerHTML=state.lastDraftMatch}
 $("saveClub").onclick=()=>{let n=$("clubName").value.trim();if(!n){alert("Enter a club name.");return}if(state.season){alert("Start a new season after changing your club name.");return}state.club=n;state.short=$("clubShort").value.trim().slice(0,3).toUpperCase()||n.slice(0,3).toUpperCase();state.color=$("clubColor").value;save()};
 $("dbSearch").oninput=renderPlayers;
 // Squad spin controls are handled by the delegated click listener.
@@ -488,7 +542,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-seas
 load();if(state.season&&!Array.isArray(state.season.rounds)){state.season=null;state.competitions={};state.awards=null;state.seasonLineup={};}render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261215-v22',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261215-v23',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
