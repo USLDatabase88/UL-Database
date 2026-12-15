@@ -163,6 +163,22 @@ html,body,button,input,select,textarea,nav a,.hero h1,.hero p,.card,.card h1,.ca
 .tier-player strong{overflow-wrap:anywhere}.tier-player-name{display:flex;align-items:center;gap:8px;min-width:0}.tier-player-name .player-avatar{width:30px;height:30px}.tier-rating{font-weight:900;white-space:nowrap}.tier-change{font-size:12px;margin-left:4px}
 @media(max-width:650px){.leaderboard-grid{grid-template-columns:1fr}.leaderboard-entry{grid-template-columns:24px 36px minmax(0,1fr) auto;gap:9px;padding:12px 0}.leaderboard-player{font-size:15px}.tier-player-list{grid-template-columns:1fr}}
 
+
+#nav{position:relative;z-index:50;pointer-events:auto}
+#nav a{position:relative;z-index:51;pointer-events:auto;touch-action:manipulation;cursor:pointer}
+.tab{position:relative;z-index:1}
+.result-feature{padding:clamp(16px,3vw,28px)}
+.scoreline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0;font-size:clamp(14px,2.5vw,20px);font-weight:800}
+.scoreline strong{font-size:clamp(26px,5vw,42px);white-space:nowrap}
+.result-lineups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.lineup-panel{border:1px solid #ffffff26;border-radius:16px;padding:14px;min-width:0}
+.lineup-panel h2{font-size:20px;margin:0 0 12px}
+.match-player{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:10px 0;border-bottom:1px solid #ffffff1b}
+.match-player:last-child{border-bottom:0}
+.match-player b{overflow-wrap:anywhere}.match-player span{font-weight:900}.match-player small{grid-column:1/-1;color:#b9cbe4;font-size:12px}
+.award-panel,.story-panel{margin-top:16px;padding:18px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff24}
+.award-winner{font-size:24px;font-weight:900;color:#fff}
+@media(max-width:650px){.result-lineups{grid-template-columns:1fr}.scoreline{flex-wrap:wrap}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101827">
@@ -271,7 +287,7 @@ function nav(tab){
 }
 // Bind each tab directly: more reliable on mobile Safari and embedded browsers.
 document.querySelectorAll("#nav a[data-tab]").forEach(link=>{
- link.addEventListener("click",()=>nav(link.dataset.tab));
+ link.addEventListener("click",(event)=>{event.preventDefault();nav(link.dataset.tab);history.replaceState(null,"","#"+link.dataset.tab);$("nav").classList.remove("menu-open");$("menuToggle").setAttribute("aria-expanded","false");});
 });
 window.addEventListener("hashchange",()=>{
  const tab=location.hash.slice(1);
@@ -389,7 +405,7 @@ const S2_PLAYER_TOTALS=[
  {name:"wassupguys1234",g:0,a:2,s:0},{name:"XenoClxw",g:0,a:1,s:0},{name:"Shimiznah",g:0,a:1,s:11},
  {name:"Hwrrisonwells",g:0,a:0,s:6}
 ];
-function playerAvatar(name){const files={"Ikati_05":"ikati-05.svg","Bigrey14":"bigrey14.svg","RashaYazan":"rash ayazan.svg","23Sinsts":"23sinsts.svg","wassupguys488":"rash ayazan.svg"};const file=files[name];return file?'<img class="player-avatar" src="assets/players/'+file.replace(/ /g,"-")+'" alt="">':'<div class="player-placeholder">●</div>';}function renderS2Leaderboard(id,key,label){
+function playerAvatar(name){const files={"Ikati_05":"ikati-05.jpg","Bigrey14":"bigrey14.jpg","RashaYazan":"rash ayazan.jpg","23Sinsts":"23sinsts.jpg","wassupguys488":"rash ayazan.jpg"};const file=files[name];return file?'<img class="player-avatar" src="assets/players/'+file.replace(/ /g,"-")+'" alt="">':'<div class="player-placeholder">●</div>';}function renderS2Leaderboard(id,key,label){
  const rows=S2_PLAYER_TOTALS.map(p=>({...p,value:key==="ga"?p.g+p.a:p[key]})).filter(p=>p.value>0).sort((a,b)=>b.value-a.value||b.g-a.g||a.name.localeCompare(b.name));
  const el=$(id);if(!el)return;
  el.innerHTML=rows.map((p,i)=>'<div class="leaderboard-entry"><div class="leaderboard-rank">'+(i+1)+'</div>'+playerAvatar(p.name)+'<div class="leaderboard-player">'+esc(p.name)+'</div><div class="leaderboard-value">'+p.value+'<small>'+label+'</small></div></div>').join('')||'<div class="empty">No recorded stats yet.</div>';
@@ -542,7 +558,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-seas
 load();if(state.season&&!Array.isArray(state.season.rounds)){state.season=null;state.competitions={};state.awards=null;state.seasonLineup={};}render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261215-v24',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261215-v25',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
