@@ -129,6 +129,23 @@ th{border-bottom-color:#ffffff45;color:#d5e3ff}
 .usl-mark .letter-l{left:76px;top:-12px;transform:rotate(8deg)}
 @media(max-width:520px){.hero-logo.usl-mark{padding:12px 9px;gap:9px;min-height:120px}.usl-mark .tournament-mark{width:76px;min-width:58px}.usl-mark .tournament-mark small{font-size:6px}.usl-mark .mark-divider{height:68px}.usl-mark .intertwined-ul{width:120px;height:84px}.usl-mark .intertwined-ul span{font-size:84px}.usl-mark .letter-u{left:0;top:-4px}.usl-mark .letter-l{left:49px;top:-8px}}
 
+
+/* Sunday Masthead display typeface */
+@font-face{
+ font-family:"Sunday Masthead";
+ src:url("https://cdn.jsdelivr.net/gh/dennisgrauel/The-Sunday-Paper-fonts@main/Sunday%20Masthead/fonts/woff/SundayMasthead-Regular.woff2") format("woff2");
+ font-style:normal;
+ font-weight:400;
+ font-display:swap;
+}
+html,body,button,input,select,textarea{
+ font-family:"Sunday Masthead",Arial,sans-serif;
+}
+.brand,.header-title,.hero-logo,.hero-logo *,.explore-card strong,
+h1,h2,h3,h4,.section-title,.page-title,.eyebrow,.pill,.tag{
+ font-family:"Sunday Masthead",Arial,sans-serif;
+}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#101827">
@@ -471,7 +488,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-seas
 load();if(state.season&&!Array.isArray(state.season.rounds)){state.season=null;state.competitions={};state.awards=null;state.seasonLineup={};}render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261215-v21',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261215-v22',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
