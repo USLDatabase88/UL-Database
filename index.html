@@ -390,7 +390,7 @@ const S2_PLAYER_TOTALS=[
  {name:"Hwrrisonwells",g:0,a:0,s:6}
 ];
 function renderS2Leaderboard(id,key,label){
- const rows=S2_PLAYER_TOTALS.filter(p=>p[key]>0).map(p=>({...p,value:key==="ga"?p.g+p.a:p[key]})).filter(p=>p.value>0).sort((a,b)=>b.value-a.value||b.g-a.g||a.name.localeCompare(b.name));
+ const rows=S2_PLAYER_TOTALS.map(p=>({...p,value:key==="ga"?p.g+p.a:p[key]})).filter(p=>p.value>0).sort((a,b)=>b.value-a.value||b.g-a.g||a.name.localeCompare(b.name));
  const el=$(id);if(!el)return;
  el.innerHTML=rows.map((p,i)=>'<div class="leaderboard-entry"><div class="leaderboard-rank">'+(i+1)+'</div><div class="player-placeholder" aria-label="Player portrait placeholder"><svg viewBox="0 0 48 48" role="img" aria-hidden="true"><circle cx="24" cy="16" r="9" fill="#687382"/><path d="M7 45c1-11 7-17 17-17s16 6 17 17" fill="#687382"/><path d="M15 15c1-8 17-10 19 1-5-4-13-4-19-1" fill="#4e5968"/></svg></div><div class="leaderboard-player">'+esc(p.name)+'</div><div class="leaderboard-value">'+p.value+'<small>'+label+'</small></div></div>').join('')||'<div class="empty">No recorded stats yet.</div>';
 }
