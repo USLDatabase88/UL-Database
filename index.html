@@ -151,17 +151,17 @@ h1,h2,h3,h4,.section-title,.page-title,.eyebrow,.pill,.tag{
 html,body,button,input,select,textarea,nav a,.hero h1,.hero p,.card,.card h1,.card h2,.card h3,.section-head,.muted,.small,.tag,.pill,.eyebrow,.stat,.statbox,table,td,th,.explore-card,.news-article,.notice,.result,.league-result{font-family:"Sunday Masthead",Arial,sans-serif}
 .leaderboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .leaderboard-card{min-width:0}.leaderboard-list{display:grid;gap:0}
-.leaderboard-entry{display:grid;grid-template-columns:28px 52px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #ffffff20;min-height:76px}
+.leaderboard-entry{display:grid;grid-template-columns:28px 36px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #ffffff20;min-height:76px}
 .leaderboard-entry:last-child{border-bottom:0}.leaderboard-rank{font-size:16px;font-weight:800;color:#9fb5d5;text-align:center}
-.player-placeholder{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d8dce2,#929ba8);border:2px solid #647d9f;overflow:hidden}
-.player-placeholder svg{width:36px;height:36px}.leaderboard-player{font-size:16px;font-weight:700;overflow-wrap:anywhere}
+.player-placeholder{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d8dce2,#929ba8);border:1px solid #647d9f;overflow:hidden;flex-shrink:0}
+.player-placeholder svg{width:29px;height:29px}.leaderboard-player{font-size:16px;font-weight:700;overflow-wrap:anywhere}
 .leaderboard-value{white-space:nowrap;text-align:right;font-size:20px;font-weight:900}.leaderboard-value small{font-size:10px;letter-spacing:.7px;color:#a9bdd8;margin-left:4px}
 .tier-group{padding:14px 0;border-bottom:1px solid #ffffff25}.tier-group:last-child{border-bottom:0}
 .tier-heading{font-size:22px;font-weight:900;margin-bottom:8px;color:#fff}
 .tier-player-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .tier-player{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 11px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0b}
 .tier-player strong{overflow-wrap:anywhere}.tier-rating{font-weight:900;white-space:nowrap}.tier-change{font-size:12px;margin-left:4px}
-@media(max-width:650px){.leaderboard-grid{grid-template-columns:1fr}.leaderboard-entry{grid-template-columns:24px 48px minmax(0,1fr) auto;gap:9px;padding:12px 0}.leaderboard-player{font-size:15px}.tier-player-list{grid-template-columns:1fr}}
+@media(max-width:650px){.leaderboard-grid{grid-template-columns:1fr}.leaderboard-entry{grid-template-columns:24px 36px minmax(0,1fr) auto;gap:9px;padding:12px 0}.leaderboard-player{font-size:15px}.tier-player-list{grid-template-columns:1fr}}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -262,7 +262,7 @@ function nav(tab){
  document.querySelectorAll("#nav [data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
  // Refresh only the selected panel; a panel error must never block navigation.
  try{
-  if(tab==="players"){renderPlayers();renderLeaderboards();renderS2Leaderboards()} else if(tab==="tiersheet"){renderTierSheet()}
+  if(tab==="players"){renderS2Leaderboards();if($("dbSearch"))renderPlayers();if($("clGoals"))renderLeaderboards()} else if(tab==="tiersheet"){renderTierSheet()}
   else if(tab==="spin")renderDailySpin();
   else if(tab==="news"){/* News articles are published directly in this section. */}
   else if(tab==="season")renderSeason();
