@@ -153,14 +153,14 @@ html,body,button,input,select,textarea,nav a,.hero h1,.hero p,.card,.card h1,.ca
 .leaderboard-card{min-width:0}.leaderboard-list{display:grid;gap:0}
 .leaderboard-entry{display:grid;grid-template-columns:28px 36px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid #ffffff20;min-height:76px}
 .leaderboard-entry:last-child{border-bottom:0}.leaderboard-rank{font-size:16px;font-weight:800;color:#9fb5d5;text-align:center}
-.player-placeholder{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d8dce2,#929ba8);border:1px solid #647d9f;overflow:hidden;flex-shrink:0}
+.player-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;background:#aeb3bc;border:1px solid #647d9f;flex-shrink:0}.player-placeholder{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#d8dce2,#929ba8);border:1px solid #647d9f;overflow:hidden;flex-shrink:0}
 .player-placeholder svg{width:29px;height:29px}.leaderboard-player{font-size:16px;font-weight:700;overflow-wrap:anywhere}
 .leaderboard-value{white-space:nowrap;text-align:right;font-size:20px;font-weight:900}.leaderboard-value small{font-size:10px;letter-spacing:.7px;color:#a9bdd8;margin-left:4px}
 .tier-group{padding:14px 0;border-bottom:1px solid #ffffff25}.tier-group:last-child{border-bottom:0}
 .tier-heading{font-size:22px;font-weight:900;margin-bottom:8px;color:#fff}
 .tier-player-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 .tier-player{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:9px 11px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0b}
-.tier-player strong{overflow-wrap:anywhere}.tier-rating{font-weight:900;white-space:nowrap}.tier-change{font-size:12px;margin-left:4px}
+.tier-player strong{overflow-wrap:anywhere}.tier-player-name{display:flex;align-items:center;gap:8px;min-width:0}.tier-player-name .player-avatar{width:30px;height:30px}.tier-rating{font-weight:900;white-space:nowrap}.tier-change{font-size:12px;margin-left:4px}
 @media(max-width:650px){.leaderboard-grid{grid-template-columns:1fr}.leaderboard-entry{grid-template-columns:24px 36px minmax(0,1fr) auto;gap:9px;padding:12px 0}.leaderboard-player{font-size:15px}.tier-player-list{grid-template-columns:1fr}}
 
 </style>
@@ -389,10 +389,10 @@ const S2_PLAYER_TOTALS=[
  {name:"wassupguys1234",g:0,a:2,s:0},{name:"XenoClxw",g:0,a:1,s:0},{name:"Shimiznah",g:0,a:1,s:11},
  {name:"Hwrrisonwells",g:0,a:0,s:6}
 ];
-function renderS2Leaderboard(id,key,label){
+function playerAvatar(name){const files={"Ikati_05":"ikati-05.svg","Bigrey14":"bigrey14.svg","RashaYazan":"rash ayazan.svg","23Sinsts":"23sinsts.svg","wassupguys488":"rash ayazan.svg"};const file=files[name];return file?'<img class="player-avatar" src="assets/players/'+file.replace(/ /g,"-")+'" alt="">':'<div class="player-placeholder">●</div>';}function renderS2Leaderboard(id,key,label){
  const rows=S2_PLAYER_TOTALS.map(p=>({...p,value:key==="ga"?p.g+p.a:p[key]})).filter(p=>p.value>0).sort((a,b)=>b.value-a.value||b.g-a.g||a.name.localeCompare(b.name));
  const el=$(id);if(!el)return;
- el.innerHTML=rows.map((p,i)=>'<div class="leaderboard-entry"><div class="leaderboard-rank">'+(i+1)+'</div><div class="player-placeholder" aria-label="Player portrait placeholder"><svg viewBox="0 0 48 48" role="img" aria-hidden="true"><circle cx="24" cy="16" r="9" fill="#687382"/><path d="M7 45c1-11 7-17 17-17s16 6 17 17" fill="#687382"/><path d="M15 15c1-8 17-10 19 1-5-4-13-4-19-1" fill="#4e5968"/></svg></div><div class="leaderboard-player">'+esc(p.name)+'</div><div class="leaderboard-value">'+p.value+'<small>'+label+'</small></div></div>').join('')||'<div class="empty">No recorded stats yet.</div>';
+ el.innerHTML=rows.map((p,i)=>'<div class="leaderboard-entry"><div class="leaderboard-rank">'+(i+1)+'</div>'+playerAvatar(p.name)+'<div class="leaderboard-player">'+esc(p.name)+'</div><div class="leaderboard-value">'+p.value+'<small>'+label+'</small></div></div>').join('')||'<div class="empty">No recorded stats yet.</div>';
 }
 function renderS2Leaderboards(){renderS2Leaderboard("s2GA","ga","G/A");renderS2Leaderboard("s2Goals","g","GOALS");renderS2Leaderboard("s2Assists","a","ASSISTS");renderS2Leaderboard("s2Saves","s","SAVES")}
 const USL_TIER_SHEET=[
@@ -401,7 +401,7 @@ const USL_TIER_SHEET=[
  ["A",[["Shimiznah",85,"↑"],["RashaYazan",85,"↑"],["Hwrrisonwells",85,"="],["23Sinsts",85,"↑"],["KapaJoey",85,"↑"],["Chcken",84,"↓"],["Gabnaldo",84,"="],["Ronxldinho",84,"↑"],["R2R2Duo",84,"↑"],["Kiiyun",83,"="],["KillerXOwen",83,"="],["Yaboi",83,"="],["PytMessi",83,"="],["RayXIdor",83,"↑"]]],
  ["B",[["Dark546fuel10",82,"↓"],["Wembanmayamaa",82,"="],["2muchtrainsbroo",82,"↑"],["rilenzoistheking",82,"↑"],["Jesse",82,"↑"],["Jadentyler",82,"↑"],["Bewbie",82,"↑"],["Pokelover",82,"↑"],["Ggreen",82,"↑"],["Prince",82,"↑"],["Bigrey14",81,"↑"],["P6nzs",81,"↓"],["FTO_Harry",81,"↑"],["Mermaid_Fluffy28",81,"↓"],["Circlepi",81,"↓"],["Cherkiinho",81,"↑"],["Killerjason",80,"↓"],["Nauj",80,"↓"]]]
 ];
-function renderTierSheet(){const el=$("tierSheetContent");if(!el)return;el.innerHTML=USL_TIER_SHEET.map(([tier,players])=>'<div class="tier-group"><div class="tier-heading">'+tier+' TIER</div><div class="tier-player-list">'+players.map(([name,rating,change])=>'<div class="tier-player"><strong>'+esc(name)+'</strong><span class="tier-rating">'+rating+' <span class="tier-change">'+(change==="↑"?"↗":change==="↓"?"↘":"＝")+'</span></span></div>').join('')+'</div></div>').join('')}
+function renderTierSheet(){const el=$("tierSheetContent");if(!el)return;el.innerHTML=USL_TIER_SHEET.map(([tier,players])=>'<div class="tier-group"><div class="tier-heading">'+tier+' TIER</div><div class="tier-player-list">'+players.map(([name,rating,change])=>'<div class="tier-player"><span class="tier-player-name">'+playerAvatar(name)+'<strong>'+esc(name)+'</strong></span><span class="tier-rating">'+rating+' <span class="tier-change">'+(change==="↑"?"↗":change==="↓"?"↘":"＝")+'</span></span></div>').join('')+'</div></div>').join('')}
 
 function renderPlayers(){
  let q=$("dbSearch").value.toLowerCase();
@@ -542,7 +542,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-seas
 load();if(state.season&&!Array.isArray(state.season.rounds)){state.season=null;state.competitions={};state.awards=null;state.seasonLineup={};}render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261215-v23',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261215-v24',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
