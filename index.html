@@ -637,7 +637,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-seas
 load();if(state.season&&!Array.isArray(state.season.rounds)){state.season=null;state.competitions={};state.awards=null;state.seasonLineup={};}render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261217-v34',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261217-v35',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
