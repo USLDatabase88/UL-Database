@@ -476,7 +476,7 @@ function renderLeaderboardList(id,items,suffix,decimals=0){
 function renderLeaderboards(){renderLeaderboardList("clGoals",USL_COMP_STATS.cl.goals,"G");renderLeaderboardList("clAssists",USL_COMP_STATS.cl.assists,"A");renderLeaderboardList("clRatings",USL_COMP_RATINGS.cl,"",2);renderLeaderboardList("elGoals",USL_COMP_STATS.el.goals,"G");renderLeaderboardList("elAssists",USL_COMP_STATS.el.assists,"A");renderLeaderboardList("elRatings",USL_COMP_RATINGS.el,"",2);renderLeaderboardList("coGoals",USL_COMP_STATS.co.goals,"G");renderLeaderboardList("coAssists",USL_COMP_STATS.co.assists,"A");renderLeaderboardList("coRatings",USL_COMP_RATINGS.co,"",2)}
 
 const S2_PLAYER_TOTALS=[
- {name:"JayGonHopYa",g:7,a:5,s:0},{name:"XenoClxw",g:4,a:9,s:0},{name:"WMonkey",g:5,a:3,s:0},
+ {name:"JayGonHopYa",g:9,a:8,s:0},{name:"XenoClxw",g:4,a:9,s:0},{name:"WMonkey",g:5,a:3,s:0},
  {name:"Himhan66",g:4,a:6,s:0},{name:"Yaboi",g:3,a:1,s:0},{name:"PYTMessi",g:4,a:3,s:0},
  {name:"Env9se",g:3,a:2,s:0},{name:"KapaJoey",aliases:["7jbzu"],g:6,a:0,s:6},
  {name:"Jimmyboinotrealname",g:1,a:1,s:0},{name:"americanflairr",g:1,a:0,s:0},{name:"wassupguys1234",g:0,a:2,s:0},
@@ -637,7 +637,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-seas
 load();if(state.season&&!Array.isArray(state.season.rounds)){state.season=null;state.competitions={};state.awards=null;state.seasonLineup={};}render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261220-v37',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261220-v38',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
