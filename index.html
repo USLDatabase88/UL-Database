@@ -215,7 +215,7 @@ html,body,button,input,select,textarea,nav a,.hero h1,.hero p,.card,.card h1,.ca
     <b>FIFA</b><small>CLUB WORLD CUP</small>
   </div>
 </section><section class="hero"><div><div class="eyebrow">UNITED SOCCER LEAGUE</div><h1>Club World Cup.</h1><p>Sixteen clubs. Eight Round of 16 ties. One world champion.</p></div><div class="pill" id="seasonPill">CWC · ROUND OF 16</div></section>
-<nav id="nav" aria-label="USL game sections"><a class="active" data-tab="overview" href="#overview">Overview</a><a data-tab="news" href="#news">News</a><a data-tab="s2archive" href="#s2archive">S2 Archive</a><a data-tab="tiersheet" href="#tiersheet">Tier Sheet</a><a data-tab="awards" href="#awards">S1 Awards</a><a data-tab="spin" href="#spin">Daily spin</a><a data-tab="games" href="#games">Mini Games</a><a data-tab="season" href="#season">Season mode</a><a data-tab="match" href="#match">Result centre</a><a data-tab="draft" href="#draft">Draft match</a></nav>
+<nav id="nav" aria-label="USL game sections"><a class="active" data-tab="overview" href="#overview">Overview</a><a data-tab="news" href="#news">News</a><a data-tab="s2archive" href="#s2archive">S2 Archive</a><a data-tab="tiersheet" href="#tiersheet">Tier Sheet</a><a data-tab="awards" href="#awards">S1 Awards</a><a data-tab="spin" href="#spin">Daily spin</a><a data-tab="games" href="#games">Mini Games</a><a data-tab="season" href="#season">Season mode</a><a data-tab="match" href="#match">Result centre</a><a data-tab="leaderboard" href="#leaderboard">Leaderboard</a><a data-tab="draft" href="#draft">Draft match</a></nav>
 
 <section id="overview" class="tab">
 <div class="grid">
@@ -261,6 +261,17 @@ html,body,button,input,select,textarea,nav a,.hero h1,.hero p,.card,.card h1,.ca
 </div>
 <div class="card span-12 explore-section"><div class="section-head"><div><div class="eyebrow">EXPLORE THE LEAGUE</div><h2>USL Hub</h2></div></div><div class="explore-grid"><button class="explore-card" data-go="s2archive"><span class="explore-icon">♙</span><span class="explore-arrow">→</span><strong>S2 Archive</strong><small>Player profiles, rankings, awards and AFCON history.</small></button><button class="explore-card" data-go="match"><span class="explore-icon">⚽</span><span class="explore-arrow">→</span><strong>Result Centre</strong><small>Every result, match rating and award.</small></button><button class="explore-card" data-go="season"><span class="explore-icon">▣</span><span class="explore-arrow">→</span><strong>Season Mode</strong><small>Build your club and manage your campaign.</small></button></div></div>
 </div></section>
+
+
+<section id="leaderboard" class="tab hidden">
+ <div class="hero"><div><div class="eyebrow">UNITED SOCCER LEAGUE · PLAYER RANKINGS</div><h1>Leaderboard</h1><p>Compare tournament performance across AFCON, the Club World Cup and the combined season.</p></div><div class="pill">PLAYER STATISTICS</div></div>
+ <div class="leaderboard-grid">
+  <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO · PART ONE</div><h2>AFCON STATS</h2></div><span class="tag">AFCON</span></div><div id="afconLeaderboard" class="leaderboard-list"></div></div>
+  <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO · PART TWO</div><h2>CWC STATS</h2></div><span class="tag">CLUB WORLD CUP</span></div><div id="cwcLeaderboard" class="leaderboard-list"></div></div>
+  <div class="card leaderboard-card" style="grid-column:1/-1"><div class="section-head"><div><div class="eyebrow">COMBINED TOTALS</div><h2>ALL AROUND STATS</h2></div><span class="tag">AFCON + CWC</span></div><div id="allAroundLeaderboard" class="leaderboard-list"></div></div>
+ </div>
+ <p class="muted small" style="margin-top:14px">Ranked by goal contributions. Each table also displays goals, assists and goalkeeper saves. CWC figures include the three completed Round of 16 ties; penalty shootout kicks are excluded.</p>
+</section>
 
 <section id="s2archive" class="tab hidden">
  <div class="hero"><div><div class="eyebrow">USL SEASON TWO · PART ONE ARCHIVE</div><h1>Season 2 Archive</h1><p>AFCON honours, final statistical leaderboards and the full player database from Part One.</p></div><div class="pill">AFCON · SEASON 2</div></div>
@@ -434,7 +445,7 @@ function nav(tab){
  document.querySelectorAll("#nav [data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
  // Refresh only the selected panel; a panel error must never block navigation.
  try{
-  if(tab==="s2archive"){renderS2Leaderboards();if($("dbSearch"))renderPlayers();if($("clGoals"))renderLeaderboards()} else if(tab==="games"){renderPitch();renderAvailable();if(state.draft)renderDraft();renderCompetitions()} else if(tab==="tiersheet"){renderTierSheet()}
+  if(tab==="leaderboard"){renderMainLeaderboards()} else if(tab==="s2archive"){renderS2Leaderboards();if($("dbSearch"))renderPlayers();if($("clGoals"))renderLeaderboards()} else if(tab==="games"){renderPitch();renderAvailable();if(state.draft)renderDraft();renderCompetitions()} else if(tab==="tiersheet"){renderTierSheet()}
   else if(tab==="spin")renderDailySpin();
   else if(tab==="news"){/* News articles are published directly in this section. */}
   else if(tab==="season")renderSeason();
@@ -572,6 +583,32 @@ function playerAvatar(name){const files={"Ikati_05":"ikati-05.jpg","Bigrey14":"b
  el.innerHTML=rows.map((p,i)=>'<div class="leaderboard-entry"><div class="leaderboard-rank">'+(i+1)+'</div>'+playerAvatar(p.name)+'<div class="leaderboard-player">'+esc(p.name)+'</div><div class="leaderboard-value">'+p.value+'<small>'+label+'</small></div></div>').join('')||'<div class="empty">No recorded stats yet.</div>';
 }
 function renderS2Leaderboards(){renderS2Leaderboard("s2GA","ga","G/A");renderS2Leaderboard("s2Goals","g","GOALS");renderS2Leaderboard("s2Assists","a","ASSISTS");renderS2Leaderboard("s2Saves","s","SAVES")}
+const CWC_PLAYER_TOTALS=[
+ {name:"JayGonHopYa",g:7,a:4,s:0},{name:"XenoClxw",g:4,a:4,s:0},{name:"Himhan66",g:3,a:2,s:0},
+ {name:"WMonkey",g:3,a:3,s:0},{name:"23Sinsts",g:2,a:1,s:0},{name:"Yaboi",g:2,a:1,s:0},
+ {name:"PYTMessi",g:1,a:1,s:0},{name:"Jimmyboinotrealname",g:0,a:1,s:0},{name:"Rayxidor",g:0,a:1,s:0},
+ {name:"RashaYazan",g:0,a:1,s:6},{name:"Rilenzo",g:0,a:1,s:0},{name:"Melo",g:1,a:0,s:2},
+ {name:"Unisecretaccount",g:1,a:0,s:0},{name:"Ikati_05",g:0,a:1,s:0},{name:"KapaJoey",g:0,a:0,s:5},
+ {name:"Hwrrisonwells",g:0,a:0,s:6},{name:"Ronxldinho",g:0,a:0,s:4},{name:"Bigrey",g:0,a:0,s:0},
+ {name:"Prince",g:0,a:0,s:0},{name:"Jesse",g:0,a:0,s:0},{name:"Ggreen",g:0,a:0,s:0},
+ {name:"Mundoyamal",g:0,a:0,s:0},{name:"Obi",g:0,a:0,s:0},{name:"Licha",g:0,a:0,s:0},
+ {name:"Scaryking7",g:0,a:0,s:0},{name:"Wassupguys",g:0,a:0,s:0}
+];
+function renderMainLeaderboard(id,players){
+ const el=$(id);if(!el)return;
+ const rows=players.map(p=>({...p,ga:p.g+p.a})).filter(p=>p.g||p.a||p.s).sort((a,b)=>b.ga-a.ga||b.g-a.g||b.a-a.a||a.name.localeCompare(b.name));
+ el.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Player</th><th>G</th><th>A</th><th>G/A</th><th>Saves</th></tr></thead><tbody>'+rows.map((p,i)=>'<tr><td class="rank">'+(i+1)+'</td><td><strong>'+esc(p.name)+'</strong></td><td>'+p.g+'</td><td>'+p.a+'</td><td><strong>'+p.ga+'</strong></td><td>'+p.s+'</td></tr>').join('')+'</tbody></table></div>'||'<div class="empty">No stats recorded yet.</div>';
+}
+function renderMainLeaderboards(){
+ const afcon=S2_PLAYER_TOTALS.map(p=>({name:p.name,g:p.g,a:p.a,s:p.s}));
+ const cwc=CWC_PLAYER_TOTALS;
+ const all=new Map();
+ [...afcon,...cwc].forEach(p=>{const x=all.get(p.name)||{name:p.name,g:0,a:0,s:0};x.g+=p.g;x.a+=p.a;x.s+=p.s;all.set(p.name,x)});
+ renderMainLeaderboard("afconLeaderboard",afcon);
+ renderMainLeaderboard("cwcLeaderboard",cwc);
+ renderMainLeaderboard("allAroundLeaderboard",[...all.values()]);
+}
+
 const USL_TIER_SHEET=[
  ["X",[["JayGonHopYa",93,"↑"],["Himhan66",93,"↑"],["Americanflairr",93,"="],["XenoClxw",92,"↑"]]],
  ["S",[["WMonkey",89,"↑"],["Bttvlight",88,"↑"],["Ikati_05",87,"↑"],["Starbluee1",86,"↓"],["Jimmyboinotrealname",86,"↑"]]],
@@ -596,7 +633,7 @@ function applyResult(home,away,h,a){let ht=state.season.teams.find(t=>t.name===h
 function report(home,away,h,a,detail=true){let events=[];let total=h+a;let scorers=[];for(let i=0;i<total;i++){let team=Math.random()<h/Math.max(1,total)?home:away;let names=team===state.club?state.players.filter(p=>["ST","LW","RW","CAM","CM"].includes(p.pos)):[];let who=names.length?names[Math.floor(Math.random()*names.length)].name:team.split(" ")[0]+" forward";scorers.push(who);events.push(`${Math.floor(8+Math.random()*82)}' — ${who} (${team})`)}events.sort((x,y)=>parseInt(x)-parseInt(y));let text=`<div class="matchbox"><div class="muted small">FULL TIME</div><div class="teamscore"><strong>${esc(home)}</strong><div class="score">${h} – ${a}</div><strong>${esc(away)}</strong></div></div>`;if(detail){text+=`<h3>Match events</h3>`+(events.length?events.map(e=>`<div class="result">${esc(e)}</div>`).join(""):'<p class="muted small">No goals scored.</p>')+`<p class="muted small">Possession estimate · ${Math.round(42+Math.random()*16)}% – ${Math.round(42+Math.random()*16)}%</p>`}return text}
 function playFixture(f){let own=strength(),opp=Number($("difficulty").value==="easy"?66:$("difficulty").value==="tough"?75:70);let [h,a]=simScore(f.home,f.away,f.home===state.club?own:opp,f.away===state.club?own:opp,state.season.difficulty);f.done=true;state.season.played++;if(state.dailyChallenge&&!state.dailyChallenge.played&&state.dailyChallenge.date===todayKey()&&(f.home===state.club||f.away===state.club))state.dailyChallenge.played=true;applyResult(f.home,f.away,h,a);let rep=report(f.home,f.away,h,a,true);state.lastReport=rep;state.history.unshift({home:f.home,away:f.away,h,a});$("matchReport").innerHTML=rep;save()}
 function friendly(){let opp=$("opponent").value;let [h,a]=simScore(state.club,opp,strength(),70,"balanced");state.lastReport=report(state.club,opp,h,a,$("matchStyle").value==="detailed");state.history.unshift({home:state.club,away:opp,h,a,friendly:true});$("matchReport").innerHTML=state.lastReport;save()}
-function render(){ $("clubName").value=state.club==="Your Club"?"":state.club;$("clubShort").value=state.short==="YFC"?"":state.short;$("seasonPill").textContent=state.season?`SEASON 2 · MATCHDAY ${state.season.played}/${state.season.total}`:"SEASON 2 · AFCON";$("lineupCount").textContent=Object.keys(state.lineup).length+" / 11 SELECTED";renderPitch();renderAvailable();renderPlayers();renderLeaderboards();renderS2Leaderboards();renderTierSheet();renderDailySpin();renderSeason();if(state.lastReport)$("matchReport").innerHTML=state.lastReport;if(state.lastDraftMatch)$("cinematicMatch").innerHTML=state.lastDraftMatch}
+function render(){ $("clubName").value=state.club==="Your Club"?"":state.club;$("clubShort").value=state.short==="YFC"?"":state.short;$("seasonPill").textContent=state.season?`SEASON 2 · MATCHDAY ${state.season.played}/${state.season.total}`:"SEASON 2 · AFCON";$("lineupCount").textContent=Object.keys(state.lineup).length+" / 11 SELECTED";renderPitch();renderAvailable();renderPlayers();renderLeaderboards();renderS2Leaderboards();renderMainLeaderboards();renderTierSheet();renderDailySpin();renderSeason();if(state.lastReport)$("matchReport").innerHTML=state.lastReport;if(state.lastDraftMatch)$("cinematicMatch").innerHTML=state.lastDraftMatch}
 $("saveClub").onclick=()=>{let n=$("clubName").value.trim();if(!n){alert("Enter a club name.");return}if(state.season){alert("Start a new season after changing your club name.");return}state.club=n;state.short=$("clubShort").value.trim().slice(0,3).toUpperCase()||n.slice(0,3).toUpperCase();state.color=$("clubColor").value;save()};
 if($("dbSearch"))$("dbSearch").oninput=renderPlayers;
 if($("squadSearch"))$("squadSearch").oninput=renderAvailable;
@@ -720,7 +757,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-seas
 load();if(state.season&&!Array.isArray(state.season.rounds)){state.season=null;state.competitions={};state.awards=null;state.seasonLineup={};}render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261224-v55',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261224-v56',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
