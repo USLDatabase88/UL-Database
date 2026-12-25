@@ -264,13 +264,22 @@ html,body,button,input,select,textarea,nav a,.hero h1,.hero p,.card,.card h1,.ca
 
 
 <section id="leaderboard" class="tab hidden">
- <div class="hero"><div><div class="eyebrow">UNITED SOCCER LEAGUE · PLAYER RANKINGS</div><h1>Leaderboard</h1><p>Compare tournament performance across AFCON, the Club World Cup and the combined season.</p></div><div class="pill">PLAYER STATISTICS</div></div>
- <div class="leaderboard-grid">
-  <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO · PART ONE</div><h2>AFCON STATS</h2></div><span class="tag">AFCON</span></div><div id="afconLeaderboard" class="leaderboard-list"></div></div>
-  <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO · PART TWO</div><h2>CWC STATS</h2></div><span class="tag">CLUB WORLD CUP</span></div><div id="cwcLeaderboard" class="leaderboard-list"></div></div>
-  <div class="card leaderboard-card" style="grid-column:1/-1"><div class="section-head"><div><div class="eyebrow">COMBINED TOTALS</div><h2>ALL AROUND STATS</h2></div><span class="tag">AFCON + CWC</span></div><div id="allAroundLeaderboard" class="leaderboard-list"></div></div>
+ <div class="hero"><div><div class="eyebrow">UNITED SOCCER LEAGUE · PLAYER RANKINGS</div><h1>Leaderboard</h1><p>The leading player in each statistic across AFCON, the Club World Cup and combined totals.</p></div><div class="pill">12 STAT LEADERS</div></div>
+ <div class="leaderboard-grid leader-cards-grid">
+ <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>AFCON GOAL LEADER</h2></div></div><div id="afconGoalLeader" class="leaderboard-list"></div></div>
+ <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>CWC GOAL LEADER</h2></div></div><div id="cwcGoalLeader" class="leaderboard-list"></div></div>
+ <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>OVERALL GOAL LEADER</h2></div></div><div id="overallGoalLeader" class="leaderboard-list"></div></div>
+ <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>AFCON ASSIST LEADER</h2></div></div><div id="afconAssistLeader" class="leaderboard-list"></div></div>
+ <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>CWC ASSIST LEADER</h2></div></div><div id="cwcAssistLeader" class="leaderboard-list"></div></div>
+ <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>OVERALL ASSIST LEADER</h2></div></div><div id="overallAssistLeader" class="leaderboard-list"></div></div>
+ <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>AFCON GA LEADER</h2></div></div><div id="afconGaLeader" class="leaderboard-list"></div></div>
+ <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>CWC GA LEADER</h2></div></div><div id="cwcGaLeader" class="leaderboard-list"></div></div>
+ <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>OVERALL GA LEADER</h2></div></div><div id="overallGaLeader" class="leaderboard-list"></div></div>
+ <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>AFCON SAVES LEADER</h2></div></div><div id="afconSavesLeader" class="leaderboard-list"></div></div>
+ <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>CWC SAVES LEADER</h2></div></div><div id="cwcSavesLeader" class="leaderboard-list"></div></div>
+ <div class="card leaderboard-card"><div class="section-head"><div><div class="eyebrow">SEASON TWO</div><h2>OVERALL SAVES LEADER</h2></div></div><div id="overallSavesLeader" class="leaderboard-list"></div></div>
  </div>
- <p class="muted small" style="margin-top:14px">Ranked by goal contributions. Each table also displays goals, assists and goalkeeper saves. CWC figures include the three completed Round of 16 ties; penalty shootout kicks are excluded.</p>
+ <p class="muted small" style="margin-top:14px">Overall totals combine AFCON and CWC records. CWC figures cover the three completed Round of 16 ties; penalty shootout kicks are excluded.</p>
 </section>
 
 <section id="s2archive" class="tab hidden">
@@ -594,19 +603,21 @@ const CWC_PLAYER_TOTALS=[
  {name:"Mundoyamal",g:0,a:0,s:0},{name:"Obi",g:0,a:0,s:0},{name:"Licha",g:0,a:0,s:0},
  {name:"Scaryking7",g:0,a:0,s:0},{name:"Wassupguys",g:0,a:0,s:0}
 ];
-function renderMainLeaderboard(id,players){
+function renderMainLeaderboard(id,players,key,label){
  const el=$(id);if(!el)return;
- const rows=players.map(p=>({...p,ga:p.g+p.a})).filter(p=>p.g||p.a||p.s).sort((a,b)=>b.ga-a.ga||b.g-a.g||b.a-a.a||a.name.localeCompare(b.name));
- el.innerHTML='<div style="overflow-x:auto"><table><thead><tr><th>#</th><th>Player</th><th>G</th><th>A</th><th>G/A</th><th>Saves</th></tr></thead><tbody>'+rows.map((p,i)=>'<tr><td class="rank">'+(i+1)+'</td><td><strong>'+esc(p.name)+'</strong></td><td>'+p.g+'</td><td>'+p.a+'</td><td><strong>'+p.ga+'</strong></td><td>'+p.s+'</td></tr>').join('')+'</tbody></table></div>'||'<div class="empty">No stats recorded yet.</div>';
+ const rows=players.map(p=>({...p,ga:p.g+p.a,value:key==="ga"?p.g+p.a:p[key]})).filter(p=>p.value>0).sort((a,b)=>b.value-a.value||b.g-a.g||a.name.localeCompare(b.name));
+ if(!rows.length){el.innerHTML='<div class="empty">No recorded leader yet.</div>';return}
+ const best=rows[0].value,leaders=rows.filter(p=>p.value===best);
+ el.innerHTML=leaders.map(p=>'<div class="leaderboard-entry"><div class="leaderboard-rank">1</div>'+playerAvatar(p.name)+'<div class="leaderboard-player">'+esc(p.name)+'</div><div class="leaderboard-value">'+p.value+'<small>'+label+'</small></div></div>').join('');
 }
 function renderMainLeaderboards(){
  const afcon=S2_PLAYER_TOTALS.map(p=>({name:p.name,g:p.g,a:p.a,s:p.s}));
- const cwc=CWC_PLAYER_TOTALS;
+ const cwc=CWC_PLAYER_TOTALS.map(p=>({...p}));
  const all=new Map();
  [...afcon,...cwc].forEach(p=>{const x=all.get(p.name)||{name:p.name,g:0,a:0,s:0};x.g+=p.g;x.a+=p.a;x.s+=p.s;all.set(p.name,x)});
- renderMainLeaderboard("afconLeaderboard",afcon);
- renderMainLeaderboard("cwcLeaderboard",cwc);
- renderMainLeaderboard("allAroundLeaderboard",[...all.values()]);
+ const sets=[["afcon",afcon],["cwc",cwc],["overall",[...all.values()]]];
+ const metrics=[["Goal","g","GOALS"],["Assist","a","ASSISTS"],["Ga","ga","G/A"],["Saves","s","SAVES"]];
+ sets.forEach(([scope,players])=>metrics.forEach(([metric,key,label])=>renderMainLeaderboard(scope+metric+"Leader",players,key,label)));
 }
 
 const USL_TIER_SHEET=[
@@ -757,7 +768,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button[data-seas
 load();if(state.season&&!Array.isArray(state.season.rounds)){state.season=null;state.competitions={};state.awards=null;state.seasonLineup={};}render();renderCompetitions();
 </script><script>
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261224-v56',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?build=20261224-v57',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err => console.warn('Offline setup unavailable:', err)));
 }
 </script>
 </body></html>
